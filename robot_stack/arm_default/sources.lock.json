@@ -1,0 +1,276 @@
+{
+  "copied_sources": [
+    {
+      "source": "grasp_pipeline/src/capstone_curobo/__init__.py",
+      "destination": "vendor/capstone_curobo/__init__.py",
+      "sha256": "4a5b460e07c6a6bf05c49ac1d5f51202f2e3b6a032f60cf07730b44b7e286b06",
+      "mtime_ns": 1794378381625872305,
+      "size": 75
+    },
+    {
+      "source": "grasp_pipeline/src/capstone_curobo/planning.py",
+      "destination": "vendor/capstone_curobo/planning.py",
+      "sha256": "9fd2195b74973ec98a5f92e9d21068f090208b800942c799a6e4a37f5837308e",
+      "mtime_ns": 1794396383408935301,
+      "size": 11001
+    },
+    {
+      "source": "grasp_pipeline/src/capstone_curobo/physical.py",
+      "destination": "vendor/capstone_curobo/physical.py",
+      "sha256": "ab3200123498190eefc07b82aa8104fae14f55d6490bb681a90a7c3698674475",
+      "mtime_ns": 1794397024340806830,
+      "size": 9938
+    },
+    {
+      "source": "grasp_pipeline/src/capstone_curobo/frames.py",
+      "destination": "vendor/capstone_curobo/frames.py",
+      "sha256": "d575ad0e0f03dbb88add8e48bde4bc417dc8829ee884c649a7007897ff9b5828",
+      "mtime_ns": 1794382552112266012,
+      "size": 13459
+    },
+    {
+      "source": "grasp_pipeline/models/physical/piper_physical.yml",
+      "destination": "upstream/models/piper_physical.yml",
+      "sha256": "7a902cadf2a8c1035c58c849da50c1e3bc4b97c4e989d6dd8ae212b899d8d2e2",
+      "mtime_ns": 1794397031392797322,
+      "size": 83005
+    },
+    {
+      "source": "grasp_pipeline/models/physical/piper_nominal.urdf",
+      "destination": "upstream/models/piper_nominal.urdf",
+      "sha256": "ab968336b7b7f869e14c12a0fc62295905f153f10650f4d2cdeb09400b8a17ad",
+      "mtime_ns": 1794397024956805999,
+      "size": 12347
+    },
+    {
+      "source": "grasp_pipeline/models/physical/physical_model.json",
+      "destination": "upstream/models/physical_model.json",
+      "sha256": "fb69ea9e831a26a168f3e4ccbc339adacad1f22d325897788b2b574a496f2561",
+      "mtime_ns": 1794397031400797311,
+      "size": 2670
+    },
+    {
+      "source": "grasp_pipeline/calibration/physical_setup.json",
+      "destination": "assets/grasp_pipeline/calibration/physical_setup.json",
+      "sha256": "d882a774617e4720d459fca3086534ccb043ec375054d2c22eaadc095d29a31b",
+      "mtime_ns": 1794397031392797322,
+      "size": 4469
+    },
+    {
+      "source": "rgbd_capture/calibration/handeye.json",
+      "destination": "assets/rgbd_capture/calibration/handeye.json",
+      "sha256": "28f43dc11a50c956bc0f6038b754dcbc7662e896bb1a4cb406b3515ef2c6c749",
+      "mtime_ns": 1793860876206397996,
+      "size": 1993
+    },
+    {
+      "source": "grasp_pipeline/assets/hardware/d435_mount/cad_handeye/mount_in_link6_m.stl",
+      "destination": "assets/grasp_pipeline/assets/hardware/d435_mount/cad_handeye/mount_in_link6_m.stl",
+      "sha256": "521455f4a57191adb82d3c777b07ec7f04e99d68885f91bdc70036df44bb3c68",
+      "mtime_ns": 1794397017624815884,
+      "size": 182334
+    },
+    {
+      "source": "grasp_pipeline/assets/hardware/d435_mount/cad_handeye/d435_body_box_m.stl",
+      "destination": "assets/grasp_pipeline/assets/hardware/d435_mount/cad_handeye/d435_body_box_m.stl",
+      "sha256": "0e7979c16d38b40581b7444ca5c97c6f5eb7e7208b6a5539074ea4e2048e991e",
+      "mtime_ns": 1794397018288814989,
+      "size": 684
+    },
+    {
+      "source": "grasp_pipeline/assets/hardware/d435_mount/cad_handeye/T_link6_camera.json",
+      "destination": "assets/grasp_pipeline/assets/hardware/d435_mount/cad_handeye/T_link6_camera.json",
+      "sha256": "19fc8318b5c7fd51ecbf5de8571ac41bf985c0bbe6cd2de9a84ab5c51755a91f",
+      "mtime_ns": 1794397017624815884,
+      "size": 2516
+    },
+    {
+      "source": "rgbd_capture/runs/live-view-20261105-160219/native.npz",
+      "destination": "assets/rgbd_capture/runs/live-view-20261105-160219/native.npz",
+      "sha256": "84c333d06271868d57c04d99c7c7e65f0bfd1a9a4a82cccf2f3d8143963995b2",
+      "mtime_ns": 1793866853101619127,
+      "size": 3416240
+    },
+    {
+      "source": "rgbd_capture/models/piper_visual/agx_gripper/meshes/gripper_base.stl",
+      "destination": "assets/rgbd_capture/models/piper_visual/agx_gripper/meshes/gripper_base.stl",
+      "sha256": "0b839dc0bcb7d94e3422c74f6396b54a0441ba4836448ab5586e7f372d1bdbf3",
+      "mtime_ns": 1793849104253597390,
+      "size": 1837884
+    },
+    {
+      "source": "rgbd_capture/models/piper_visual/agx_gripper/meshes/gripper_link1.stl",
+      "destination": "assets/rgbd_capture/models/piper_visual/agx_gripper/meshes/gripper_link1.stl",
+      "sha256": "475a7d8db056524d7659fadf5a2c307d62791047b6214d733dfc7846ed1c613d",
+      "mtime_ns": 1793849103673596448,
+      "size": 104384
+    },
+    {
+      "source": "rgbd_capture/models/piper_visual/agx_gripper/meshes/gripper_link2.stl",
+      "destination": "assets/rgbd_capture/models/piper_visual/agx_gripper/meshes/gripper_link2.stl",
+      "sha256": "3f88d534a85e28a33ef7d2061adacbd1d25214aa9325f9e464aad0f9e4b74606",
+      "mtime_ns": 1793849103329595890,
+      "size": 104384
+    },
+    {
+      "source": "rgbd_capture/models/piper_visual/piper/meshes/base_link.stl",
+      "destination": "assets/rgbd_capture/models/piper_visual/piper/meshes/base_link.stl",
+      "sha256": "fd4a3d6d0266205fe3f725f048645be66592c23564db22e08b0807d5569b2c64",
+      "mtime_ns": 1793849102393594370,
+      "size": 607384
+    },
+    {
+      "source": "rgbd_capture/models/piper_visual/piper/meshes/flange.stl",
+      "destination": "assets/rgbd_capture/models/piper_visual/piper/meshes/flange.stl",
+      "sha256": "f9ce752f93a6598858a779e3d8755a09e466b588efcffc3a1c3953773753a22b",
+      "mtime_ns": 1793849103089595501,
+      "size": 204584
+    },
+    {
+      "source": "rgbd_capture/models/piper_visual/piper/meshes/link1.stl",
+      "destination": "assets/rgbd_capture/models/piper_visual/piper/meshes/link1.stl",
+      "sha256": "9ee6e1d67c0241f42a0dbaf5c676d19230375ed078ee1943bb8c4c37ab303d14",
+      "mtime_ns": 1793849102249594137,
+      "size": 447784
+    },
+    {
+      "source": "rgbd_capture/models/piper_visual/piper/meshes/link2.stl",
+      "destination": "assets/rgbd_capture/models/piper_visual/piper/meshes/link2.stl",
+      "sha256": "0d37675b699b643f2e15348de99aed535fac10dc5f09a79b8e4b0acfaf4e0378",
+      "mtime_ns": 1793849103081595488,
+      "size": 3658384
+    },
+    {
+      "source": "rgbd_capture/models/piper_visual/piper/meshes/link3.stl",
+      "destination": "assets/rgbd_capture/models/piper_visual/piper/meshes/link3.stl",
+      "sha256": "e8ae51f17c0c7f6d67b753922e2cc269f5e8372a65734f859231639a64fe8fad",
+      "mtime_ns": 1793849102713594890,
+      "size": 1845784
+    },
+    {
+      "source": "rgbd_capture/models/piper_visual/piper/meshes/link4.stl",
+      "destination": "assets/rgbd_capture/models/piper_visual/piper/meshes/link4.stl",
+      "sha256": "efa33022976218f246f736a6133494b5d0e5486e8b50b52900c42f285ae85558",
+      "mtime_ns": 1793849102817595059,
+      "size": 877984
+    },
+    {
+      "source": "rgbd_capture/models/piper_visual/piper/meshes/link5.stl",
+      "destination": "assets/rgbd_capture/models/piper_visual/piper/meshes/link5.stl",
+      "sha256": "a1c69d1c7f6f8c60e2c82331c0f444725200ed4053d3e5ec23aa82cb5db5b29f",
+      "mtime_ns": 1793849102869595143,
+      "size": 833684
+    },
+    {
+      "source": "rgbd_capture/models/piper_visual/piper/meshes/link6.stl",
+      "destination": "assets/rgbd_capture/models/piper_visual/piper/meshes/link6.stl",
+      "sha256": "88374973bc3bd9e7389b5853cd6e555af9731c30b658b1ee6f85be34a126cb92",
+      "mtime_ns": 1793849102961595292,
+      "size": 58884
+    },
+    {
+      "source": "robot_stack/control_center/default_pose.json",
+      "destination": "config/default_pose.json",
+      "sha256": "aa8dad69797766ce082324e59fbc5e56eec97f707e5424d0425ffa510d15d2b2",
+      "mtime_ns": 1796276134979715499,
+      "size": 463
+    },
+    {
+      "source": "robot_stack/control_center/models/piper.urdf",
+      "destination": "config/capture_model.urdf",
+      "sha256": "d9e97fec40ae47d12cf482417acec48706ce4a1398b31b91f328d5b3d75f6183",
+      "mtime_ns": 1794317004782155300,
+      "size": 7847
+    },
+    {
+      "source": "robot_stack/control_center/planning/tray_geometry.json",
+      "destination": "config/tray_geometry.json",
+      "sha256": "86bf5ff2d35a0a24fb9ab1b9f862fff8bc1021efc4b9606905bce065a08c1852",
+      "mtime_ns": 1794362925723518060,
+      "size": 919
+    },
+    {
+      "source": "robot_stack/control_center/planning/mount.json",
+      "destination": "config/mount.json",
+      "sha256": "1deafbea7addb6e2b8afbd9e01dba0eecc3b8d9d579b8f7fbbc2b4d2dcdc5e68",
+      "mtime_ns": 1794319559595826200,
+      "size": 364
+    }
+  ],
+  "bundle_sha256": {
+    "models/piper_physical.yml": "63ece6be5de9e82a7f4f43f0ede5a9ca53891c8d843cf53da44a387b452d5542",
+    "models/physical_model.json": "894fe11a5c715986b0e7e7df497751ef4806c7382333db6cfdfd0669f9d60a59",
+    "models/piper_nominal.urdf": "0956d7cf1ee29fe381d97e7759320dc7433e27f2e9d7ca484d3d73f439e5085f",
+    "config/default_pose.json": "aa8dad69797766ce082324e59fbc5e56eec97f707e5424d0425ffa510d15d2b2",
+    "config/mount.json": "1deafbea7addb6e2b8afbd9e01dba0eecc3b8d9d579b8f7fbbc2b4d2dcdc5e68",
+    "config/tray_geometry.json": "86bf5ff2d35a0a24fb9ab1b9f862fff8bc1021efc4b9606905bce065a08c1852",
+    "config/capture_model.urdf": "d9e97fec40ae47d12cf482417acec48706ce4a1398b31b91f328d5b3d75f6183",
+    "upstream/models/piper_physical.yml": "7a902cadf2a8c1035c58c849da50c1e3bc4b97c4e989d6dd8ae212b899d8d2e2",
+    "upstream/models/physical_model.json": "fb69ea9e831a26a168f3e4ccbc339adacad1f22d325897788b2b574a496f2561",
+    "upstream/models/piper_nominal.urdf": "ab968336b7b7f869e14c12a0fc62295905f153f10650f4d2cdeb09400b8a17ad",
+    "assets/rgbd_capture/calibration/handeye.json": "28f43dc11a50c956bc0f6038b754dcbc7662e896bb1a4cb406b3515ef2c6c749",
+    "assets/rgbd_capture/runs/live-view-20261105-160219/native.npz": "84c333d06271868d57c04d99c7c7e65f0bfd1a9a4a82cccf2f3d8143963995b2",
+    "assets/rgbd_capture/models/piper_visual/piper/meshes/link4.stl": "efa33022976218f246f736a6133494b5d0e5486e8b50b52900c42f285ae85558",
+    "assets/rgbd_capture/models/piper_visual/piper/meshes/flange.stl": "f9ce752f93a6598858a779e3d8755a09e466b588efcffc3a1c3953773753a22b",
+    "assets/rgbd_capture/models/piper_visual/piper/meshes/link3.stl": "e8ae51f17c0c7f6d67b753922e2cc269f5e8372a65734f859231639a64fe8fad",
+    "assets/rgbd_capture/models/piper_visual/piper/meshes/link2.stl": "0d37675b699b643f2e15348de99aed535fac10dc5f09a79b8e4b0acfaf4e0378",
+    "assets/rgbd_capture/models/piper_visual/piper/meshes/link6.stl": "88374973bc3bd9e7389b5853cd6e555af9731c30b658b1ee6f85be34a126cb92",
+    "assets/rgbd_capture/models/piper_visual/piper/meshes/link1.stl": "9ee6e1d67c0241f42a0dbaf5c676d19230375ed078ee1943bb8c4c37ab303d14",
+    "assets/rgbd_capture/models/piper_visual/piper/meshes/base_link.stl": "fd4a3d6d0266205fe3f725f048645be66592c23564db22e08b0807d5569b2c64",
+    "assets/rgbd_capture/models/piper_visual/piper/meshes/link5.stl": "a1c69d1c7f6f8c60e2c82331c0f444725200ed4053d3e5ec23aa82cb5db5b29f",
+    "assets/rgbd_capture/models/piper_visual/agx_gripper/meshes/gripper_link1.stl": "475a7d8db056524d7659fadf5a2c307d62791047b6214d733dfc7846ed1c613d",
+    "assets/rgbd_capture/models/piper_visual/agx_gripper/meshes/gripper_link2.stl": "3f88d534a85e28a33ef7d2061adacbd1d25214aa9325f9e464aad0f9e4b74606",
+    "assets/rgbd_capture/models/piper_visual/agx_gripper/meshes/gripper_base.stl": "0b839dc0bcb7d94e3422c74f6396b54a0441ba4836448ab5586e7f372d1bdbf3",
+    "assets/grasp_pipeline/calibration/physical_setup.json": "ad4d0dc80bcdf41c7bb7cae0ec02dfec32cc4a7b09a4ac4b767eebd2cd906d9e",
+    "assets/grasp_pipeline/assets/hardware/d435_mount/cad_handeye/T_link6_camera.json": "19fc8318b5c7fd51ecbf5de8571ac41bf985c0bbe6cd2de9a84ab5c51755a91f",
+    "assets/grasp_pipeline/assets/hardware/d435_mount/cad_handeye/mount_in_link6_m.stl": "521455f4a57191adb82d3c777b07ec7f04e99d68885f91bdc70036df44bb3c68",
+    "assets/grasp_pipeline/assets/hardware/d435_mount/cad_handeye/d435_body_box_m.stl": "0e7979c16d38b40581b7444ca5c97c6f5eb7e7208b6a5539074ea4e2048e991e",
+    "vendor/capstone_curobo/__init__.py": "4a5b460e07c6a6bf05c49ac1d5f51202f2e3b6a032f60cf07730b44b7e286b06",
+    "vendor/capstone_curobo/frames.py": "d575ad0e0f03dbb88add8e48bde4bc417dc8829ee884c649a7007897ff9b5828",
+    "vendor/capstone_curobo/physical.py": "ab3200123498190eefc07b82aa8104fae14f55d6490bb681a90a7c3698674475",
+    "vendor/capstone_curobo/planning.py": "9fd2195b74973ec98a5f92e9d21068f090208b800942c799a6e4a37f5837308e"
+  },
+  "runtime_python_read_only": "grasp_pipeline/.venv/bin/python",
+  "notes": [
+    "Only model paths/hashes relocated; no geometry or validation flags promoted.",
+    "Execution authorization is false; this bundle has no hardware transport."
+  ],
+  "user_target_update": {
+    "at": "2026-11-13T15:31:08+09:00",
+    "joint": 5,
+    "delta_deg": -5,
+    "original_sha256": "c7036f8afc373bdf020810abafd8c57a819b39b0d43f4ced60f61dc1949e4ab4",
+    "motion_executed": false
+  },
+  "default_profile_update": {
+    "at": "2026-12-03T14:35:34+0900",
+    "profile": "camera_up",
+    "joint": 5,
+    "delta_deg_from_saved": -10.0,
+    "saved_pose_file": "config/default_pose.base.json",
+    "previous_sha256": "b324a7288363aba39d90d0a92082925f42619d1c7f74347efe799f29bc04ae7f",
+    "motion_executed": false,
+    "by": "control_center/default_profiles.py"
+  },
+  "joint_offset_update": {
+    "at": "2026-11-25T09:00:42+0900",
+    "offsets_rad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "previous_rad": [
+      0.0,
+      0.0,
+      0.09983,
+      0.0,
+      0.0,
+      -0.03473
+    ],
+    "reason": "arm replaced (S-V1.5-8)",
+    "motion_executed": false
+  }
+}

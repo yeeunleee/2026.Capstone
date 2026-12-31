@@ -1,0 +1,18 @@
+{
+  "mission": "object",
+  "depth_stop": true,
+  "depth_direct_approach": true,
+  "confidence": 0.4,
+  "confirmations": 3,
+  "confirmation_span_s": 0.4,
+  "max_target_age_s": 0.75,
+  "target_radius_m": 0.18,
+  "fine_collision_radius_m": 0.30,
+  "target_min_range_m": 0.4,
+  "target_max_range_m": 3.0,
+  "stopped_hold_s": 1.0,
+  "approach_enabled": false,
+  "approach_distance_m": 0.8,
+  "standoff_m": 1.0,
+  "handoff_wait_s": 3.0
+}

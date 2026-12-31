@@ -1,0 +1,225 @@
+{
+  "units": "m_rad",
+  "verified": false,
+  "synthetic": false,
+  "camera_serial": "REPLACE_WITH_DEVICE_SERIAL",
+  "camera_frame": "color_optical",
+  "effector_frame": "flange_link",
+  "effector_frame_alias": "link6",
+  "transform_convention": "T_A_B maps points expressed in B into A",
+  "model_sha256": "ee9b06a3354aff6248c9cc0f4f291b1b1a461134bf3f89eb6a71978bec9de667",
+  "T_E_C": [
+    [
+      0.013622357300030318,
+      0.9409500999327959,
+      0.3382711429450743,
+      -0.07206383216681161
+    ],
+    [
+      -0.9998990243317996,
+      0.014190306520134368,
+      0.000794070795257225,
+      0.002435294038675411
+    ],
+    [
+      -0.004052990085652345,
+      -0.3382477897487428,
+      0.9410483780149675,
+      0.03351364653290281
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "method": "STEP mechanical registration with concentric 3 mm radial clearance and per-device factory depth-to-color extrinsics",
+  "source_mode": "eye_in_hand",
+  "created_date_kst": "2026-11-23",
+  "position_m": [
+    -0.07206383216681161,
+    0.002435294038675411,
+    0.03351364653290281
+  ],
+  "orientation_xyzw": [
+    -0.12081359056321352,
+    0.1219831884411103,
+    -0.6915988166677727,
+    0.7015805405345144
+  ],
+  "rpy_rad": [
+    -0.3450572615022065,
+    0.0040530011197785765,
+    -1.5571734365059704
+  ],
+  "mounting": {
+    "uniform_radial_gap_mm": 3,
+    "concentric": true,
+    "gap_translation_in_link6_m": [
+      0,
+      0,
+      0
+    ],
+    "gap_rotation_in_link6_rad": [
+      0,
+      0,
+      0
+    ],
+    "axial_attachment_plane_link6_mm": 44,
+    "note": "Uniform radial clearance preserves the centre axis; axial position and mounting rotation are unchanged",
+    "user_confirmation": "2026-11-23: PiPER arm replaced; same camera and mount; uniform 3 mm radial gap; remaining mounting structure unchanged",
+    "gripper_cylinder_radius_inferred_mm": 25.6
+  },
+  "cad_frames": {
+    "T_E_camera_link": [
+      [
+        0.3420201433256752,
+        -3.1638828707582825e-19,
+        -0.939692620785906,
+        -0.07172362133915156
+      ],
+      [
+        -1.1117893260610653e-16,
+        1.0000000000000002,
+        -4.0689335693208683e-17,
+        -0.012499999999868856
+      ],
+      [
+        0.9396926207859063,
+        1.184962977924886e-16,
+        0.3420201433256751,
+        0.033637021232158164
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "T_E_depth_optical": [
+      [
+        3.1638828707582825e-19,
+        0.939692620785906,
+        0.3420201433256752,
+        -0.07172362133915156
+      ],
+      [
+        -1.0000000000000002,
+        4.0689335693208683e-17,
+        -1.1117893260610653e-16,
+        -0.012499999999868856
+      ],
+      [
+        -1.184962977924886e-16,
+        -0.3420201433256751,
+        0.9396926207859063,
+        0.033637021232158164
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "T_color_depth": [
+      [
+        0.9998989701271057,
+        0.014187032356858253,
+        0.0008505556616000831,
+        0.014937919564545155
+      ],
+      [
+        -0.014190305955708027,
+        0.9998914003372192,
+        0.003974935971200466,
+        0.00006645379471592605
+      ],
+      [
+        -0.0007940707728266716,
+        -0.003986604046076536,
+        0.9999917149543762,
+        0.00021932537492830306
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "T_E_color_optical_nominal_15mm": [
+      [
+        3.1638828707582825e-19,
+        0.939692620785906,
+        0.3420201433256752,
+        -0.07172362133915156
+      ],
+      [
+        -1.0000000000000002,
+        4.0689335693208683e-17,
+        -1.1117893260610653e-16,
+        0.0025000000001311473
+      ],
+      [
+        -1.184962977924886e-16,
+        -0.3420201433256751,
+        0.9396926207859063,
+        0.033637021232158164
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "composition": "T_E_C = T_E_depth_optical @ inverse(T_color_depth)"
+  },
+  "checks_mm": {
+    "ring_bore_r": 28.6,
+    "uniform_radial_gap": 3,
+    "gripper_cyl_r": 25.6,
+    "gripper_cyl_r_source": "inferred from CAD bore radius minus user-specified uniform radial gap",
+    "ring_axis_fit_max_residual": 3.438436126152133e-13,
+    "mount_bolt_radius": 36,
+    "gripper_tapped_hole_radius": 36,
+    "mount_bolt_lateral_half_pitch": 6,
+    "gripper_tapped_hole_lateral": 5.9,
+    "plate_thickness": 4,
+    "cam_hole_pitch": 45,
+    "camera_tilt_deg": 20,
+    "rgb_lateral_offset_from_axis_mm": 2.44
+  },
+  "sources": {
+    "mount_step": {
+      "path": "grasp_pipeline/assets/hardware/d435_mount/end-effector-camera-mount-d435i-centered.STEP",
+      "sha256": "ca1eea1299f350034cb56577e942974156f7a8779e792ec559c6216abdd5218d"
+    },
+    "script": {
+      "path": "grasp_pipeline/assets/hardware/d435_mount/cad_handeye/compute_T.py",
+      "sha256": "7b18781efaf990f0290300b52b8ef506e63a8eaf3335003c1b82f5764110e43d"
+    },
+    "factory_snapshot": {
+      "path": "rgbd_capture/runs/live-view-20261105-160219/native.npz",
+      "sha256": "84c333d06271868d57c04d99c7c7e65f0bfd1a9a4a82cccf2f3d8143963995b2"
+    },
+    "robot_model": {
+      "path": "rgbd_capture/models/piper_mdh.json",
+      "sha256": "ee9b06a3354aff6248c9cc0f4f291b1b1a461134bf3f89eb6a71978bec9de667"
+    }
+  },
+  "factory_extrinsics_captured_utc": "2026-11-05T08:20:52.875212+00:00",
+  "validation_count": 0,
+  "validation_method": "CAD geometry and transform-chain consistency; physical accuracy not independently measured",
+  "assumptions": [
+    "Ring and PiPER cylinder are concentric; the uniform radial gap adds no translation or rotation",
+    "Attachment plane remains link6 z=44 mm, with the camera side along link6 -x",
+    "D435 rear M3 hole-pair centre coincides with body centre laterally and vertically (existing CAD assumption)",
+    "Nominal rear-face to depth-origin distance is 20.75 mm and body-centre to left-IR offset is 17.5 mm",
+    "Factory extrinsics belong to the unchanged camera serial recorded in this file",
+    "Replacement-arm joint zero offsets are independent of this flange-to-camera transform; old joint offsets are not applied here"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "mode": "offline_preview_only",
+  "execution_authorized": false,
+  "max_joint_velocity_rad_s": 0.01,
+  "max_joint_acceleration_rad_s2": 0.01,
+  "max_joint_jerk_rad_s3": 0.05,
+  "contact_exclusions": [
+    "base_link",
+    "link1"
+  ],
+  "placement_verified": false,
+  "implementation": "clearance.py and default_pose.py enforce constants; this file documents them",
+  "remaining": [
+    "Resolve basket wall proximity at current and saved goal poses",
+    "Verify physical placement, current gripper, cable/held object/environment",
+    "Continuous path validation and feedback-controlled execution not implemented"
+  ],
+  "minimum_clearance_by_category_m": {
+    "basket": 0.01,
+    "scout": 0.03,
+    "ground": 0.05
+  },
+  "exclusion_scope": "Environment clearance gate and live visualization only; upstream cuRobo collision model unchanged"
+}

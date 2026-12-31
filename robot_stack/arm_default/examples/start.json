@@ -1,0 +1,8 @@
+{
+  "joint_names": ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6"],
+  "joint_space": "encoder",
+  "joints_deg": [1.107, 8.999, -47.068, -5.127, 42.091, -2.528],
+  "stationary": true,
+  "synthetic": true,
+  "source": "Offline example only; not measured robot state"
+}

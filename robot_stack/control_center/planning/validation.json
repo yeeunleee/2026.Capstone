@@ -1,0 +1,9 @@
+{
+  "model_sha256": "d9e97fec40ae47d12cf482417acec48706ce4a1398b31b91f328d5b3d75f6183",
+  "arm_model_verified": false,
+  "base_mount_verified": false,
+  "camera_tool_geometry_verified": false,
+  "scene_verified": false,
+  "controller_verified": false,
+  "note": "Set only after measuring and validating the actual installation. Flags are not a substitute for planning-scene configuration or controller tests."
+}

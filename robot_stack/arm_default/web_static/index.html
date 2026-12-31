@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Default 자세 설정 · PiPER</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/">P<span>/</span> PiPER <small>DEFAULT POSE</small></a><span class="badge">무구동 · 경로 계획 전용</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">NAVIGATION / ARM SETUP</p><h1>주행을 위한<br>기본 자세를 준비하세요.</h1><p class="subtitle">관절각을 설정하고 복귀 경로를 확인합니다. 저장과 계산은 로봇을 움직이지 않습니다.</p></div><div class="hardware"><span class="dot"></span><strong>하드웨어 연결 없음</strong><small>PiPER + D435 · cuRobo</small></div></section>
+<section id="loginPanel" class="card login"><div><h2>관제실 접속</h2><p>기존 SCOUT 웹페이지와 같은 접속 코드를 사용하세요.</p></div><form id="loginForm"><label for="code">접속 코드</label><div class="inline"><input id="code" type="password" required autocomplete="current-password"><button class="primary">로그인</button></div><p id="loginError" class="error" role="alert"></p></form></section>
+<div id="workspace" hidden>
+<div class="layout">
+<section class="card settings"><div class="sectionhead"><div><p class="eyebrow">01 / CONFIGURE</p><h2>관절각 설정</h2></div><span class="tag">단위 ° · 엔코더 기준</span></div>
+<p class="muted">시작 자세는 수동 입력값입니다. 실제 로봇의 현재 자세를 읽지 않습니다.</p>
+<form id="poseForm"><fieldset id="poseFields"><div class="jointhead"><span>관절</span><span>시작 자세</span><span>목표 default</span></div><div id="jointInputs"></div>
+<div class="smallactions"><button id="example" type="button">시작 자세 예시</button><button id="baseline" type="button">원래 default 불러오기</button></div>
+<div class="speed"><label for="speed">계획 최대 관절 속도</label><div><input id="speed" type="number" min="0.001" max="0.01" step="0.001" value="0.01" required><span>rad/s</span></div><small>최대 0.01 rad/s (약 0.57°/초) · 가속도 0.01 rad/s² · 실제 구동 없음</small></div>
+<div class="actions"><button id="save" type="button">목표 설정 저장</button><button id="plan" class="primary" type="submit">복귀 경로 계산 →</button></div></fieldset></form>
+<p id="saveNote" class="note" role="status">목표 설정은 navigation 폴더에 저장됩니다.</p><p id="error" class="error" role="alert"></p>
+</section>
+<section class="card preview"><div class="sectionhead"><div><p class="eyebrow">02 / PREVIEW</p><h2>복귀 경로 미리보기</h2></div><span id="jobState" class="tag">계산 전</span></div><p id="jobMessage" class="muted" role="status">왼쪽에서 시작 자세와 목표를 확인하고 경로를 계산하세요.</p>
+<div class="viewcontrols"><label for="view">기구학 보기</label><select id="view"><option value="iso">입체</option><option value="side">측면 X–Z</option><option value="top">위에서 X–Y</option></select><span>파랑: 시작 · 초록: 선택 시점</span></div>
+<canvas id="arm" aria-label="계산된 관절 중심의 기구학 선도"></canvas><p class="caption">관절 중심 선도 · 충돌체와 그리퍼 외형은 표시하지 않습니다.</p>
+<div class="sliderrow"><label for="step">경로 시점</label><input id="step" type="range" min="0" max="1" value="0" disabled><output id="stepTime">—</output></div>
+<div class="metrics"><div><span>계획 시간 길이</span><strong id="duration">—</strong></div><div><span>경로 샘플</span><strong id="samples">—</strong></div><div><span>최대 관절 속도</span><strong id="peak">—</strong></div></div>
+<canvas id="chart" aria-label="시간에 따른 여섯 관절각 그래프"></canvas><div id="legend" class="legend"></div>
+<div class="downloads"><a id="download" href="/api/plan/download" hidden>계획 JSON 다운로드 ↗</a><a id="log" href="/api/plan/log" hidden>계산 로그 ↗</a></div>
+</section></div>
+<section class="card coverage"><div><p class="eyebrow">COLLISION MODEL</p><h2>어디까지 검사하나요?</h2><p>바스켓 1cm · Scout 3cm · 지면 5cm 여유 검사 적용 · 실물 안전 인증 아님. 정상 장착 접촉의 제외 범위를 아직 확정하지 않아 현재 모델에서는 계산이 차단될 수 있습니다.</p></div><div><h3>포함된 모델</h3><ul><li>PiPER 팔 자체 충돌 검사 <small>설정된 제외 링크 쌍 적용</small></li><li>80 mm 열린 그리퍼, D435와 마운트</li><li>바스켓 벽·5mm 바닥, Scout CAD 외곽 상자 및 지면 · 시각화 배치 기준</li><li>대상별 안전 여유만큼 장애물 확장 및 별도 거리 검사 · 관절 범위·속도·가속도·저크 제한</li></ul></div><div><h3>아직 확인할 부분</h3><ul><li>베이스 장착 접촉과 안전 여유를 적용할 링크 범위 · 배치 실물 검증</li><li>현재 주변 장애물과 잡고 있는 물체</li><li>실제 그리퍼 상태와 케이블 형상</li></ul><p class="note">케이블은 팀 설정 설명에 “모델링하지 않고 수용”으로 기록되어 있습니다.</p></div></section>
+<footer><span id="source"></span><span>설정 저장 ≠ 로봇 이동</span></footer>
+</div></main><script src="/app.js"></script></body></html>

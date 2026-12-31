@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RGB-D 거리 측정</title>
+<style>
+  :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #10171a; color: #e9f0ef; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header, main { width: min(1180px, calc(100% - 32px)); margin: auto; }
+  header { padding: 20px 0; display: flex; gap: 16px; justify-content: space-between; align-items: center; border-bottom: 1px solid #2d3d40; }
+  a { color: #85dfce; text-underline-offset: 4px; }
+  h1, h2, p, figure { margin: 0; }
+  h1 { font-size: clamp(1.35rem, 4vw, 2rem); }
+  h2 { font-size: 1.05rem; }
+  main { padding: 20px 0 48px; display: grid; gap: 16px; }
+  .controls, .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .controls output { margin-left: auto; }
+  output, .note { color: #adbfbe; }
+  button, input, select { font: inherit; color: inherit; border: 1px solid #405a5a; background: #202e31; border-radius: 7px; padding: 7px 11px; }
+  button { cursor: pointer; }
+  button[aria-pressed="true"], .primary { background: #9be7d2; border-color: #9be7d2; color: #0b2620; font-weight: 680; }
+  button:disabled { opacity: .45; cursor: default; }
+  .frames { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  figure, section { border: 1px solid #314346; border-radius: 10px; background: #192427; overflow: hidden; }
+  figcaption { padding: 10px 14px; display: flex; justify-content: space-between; gap: 8px; }
+  canvas { background: #0b1113; width: 100%; display: block; cursor: crosshair; aspect-ratio: 4/3; }
+  .frames[data-stale="true"] canvas { opacity: .5; }
+  section { padding: 15px; display: grid; gap: 10px; }
+  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+  dl div { padding: 9px 12px; background: #122023; border-radius: 6px; }
+  dt { color: #b2c4c4; font-size: .84rem; }
+  dd { margin: 2px 0 0; font-size: 1.18rem; font-weight: 650; }
+  dd, td { font-variant-numeric: tabular-nums; }
+  .note { font-size: .9rem; }
+  #actual { width: 100px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  td, th { padding: 7px 10px; border-bottom: 1px solid #314346; white-space: nowrap; }
+  th { color: #b2c4c4; font-size: .85rem; }
+  [hidden] { display: none !important; }
+  @media (max-width: 620px) { .frames { grid-template-columns: 1fr; } .controls output { margin-left: 0; flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<header><h1>RealSense 거리 측정</h1><a href="{{DASHBOARD}}">관제웹</a></header>
+<main>
+  <div class="controls">
+    <button id="auto" aria-pressed="true" type="button">가까운 물체 후보</button>
+    <button id="freeze" aria-pressed="false" type="button" disabled>화면 고정</button>
+    <output id="stream" aria-live="polite">RGB-D 영상 연결 대기</output>
+  </div>
+  <div class="frames" id="frames" data-stale="true">
+    <figure><figcaption><b>RGB</b><span class="note">영상 클릭으로 측정점 선택</span></figcaption><canvas id="rgb" width="640" height="480" aria-label="RGB 영상. 클릭으로 측정점 선택"></canvas></figure>
+    <figure><figcaption><b>정렬 Depth</b><span class="note">0–5m · 검정은 깊이값 없음</span></figcaption><canvas id="depth" width="640" height="480" aria-label="정렬 깊이 영상. 클릭으로 측정점 선택"></canvas></figure>
+  </div>
+  <section aria-labelledby="values-title">
+    <h2 id="values-title">선택한 위치</h2>
+    <p class="note" id="selection">가까운 후보의 중심을 표시합니다. 표면 한 점을 재려면 영상을 클릭하세요.</p>
+    <dl>
+      <div><dt>앞범퍼에서 앞쪽</dt><dd id="bumper">—</dd></div>
+      <div><dt>Scout 중심에서 수평거리</dt><dd id="horizontal">—</dd></div>
+      <div><dt>차체 기준 좌우 · 높이</dt><dd id="position">—</dd></div>
+      <div><dt>카메라 깊이 Z</dt><dd id="camera-depth">—</dd></div>
+      <div><dt>카메라에서 직선거리</dt><dd id="camera-distance">—</dd></div>
+    </dl>
+    <div class="row"><button id="reach" type="button" disabled>PiPER 손끝 도달 추정</button><output id="reach-result" aria-live="polite">선택 위치에 손끝을 둘 수 있는지 모델로 계산합니다.</output></div>
+    <p class="note">도달 추정에는 그리퍼 방향, 주변 물체, 이동 경로 전체의 충돌이 포함되지 않습니다.</p>
+  </section>
+  <section aria-labelledby="samples-title">
+    <h2 id="samples-title">줄자 실측 비교</h2>
+    <p class="note">차체 정면에서 범퍼 앞면과 영상으로 선택한 물체 표면 사이의 수평 간격을 재세요. 오차는 추정에서 실측을 뺀 값입니다.</p>
+    <form class="row" id="record">
+      <label for="actual">앞범퍼 기준 실측</label><input id="actual" type="number" min="0" step="0.1" inputmode="decimal" required><span>cm</span>
+      <label for="grasped">실물 파지</label><select id="grasped"><option>미확인</option><option>성공</option><option>실패</option></select>
+      <button class="primary" id="save" type="submit" disabled>기록 추가</button><output id="difference" aria-live="polite"></output>
+    </form>
+    <div class="table-wrap" id="samples" hidden><table><thead><tr><th>시각</th><th>실측</th><th>추정</th><th>오차</th><th>실물 파지</th></tr></thead><tbody id="sample-rows"></tbody></table></div>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const canvases = [$('rgb'), $('depth')];
+  let current, pick = null, frozen = false, stale = true, revision = 0;
+  let reachPending = false;
+  const cm = (m) => Number.isFinite(m) ? `${(m * 100).toFixed(1)} cm` : '—';
+  const signed = (n) => `${n >= 0 ? '+' : ''}${n.toFixed(1)} cm`;
+  const selected = () => pick ? current?.point : current?.candidates[0];
+  const query = () => pick ? {u: pick.u, v: pick.v} : {candidate: 0};
+  const hasMeasurement = () => !stale && Number.isFinite(selected()?.bumper_forward_m);
+  const resetReach = () => { $('reach-result').textContent = '선택 위치에 손끝을 둘 수 있는지 모델로 계산합니다.'; };
+
+  function buttons() {
+    $('reach').disabled = frozen || reachPending || !hasMeasurement();
+    $('save').disabled = !hasMeasurement();
+    $('freeze').disabled = !frozen && (!current || stale);
+    const actual = $('actual').valueAsNumber;
+    $('difference').textContent = hasMeasurement() && Number.isFinite(actual)
+      ? `오차 ${signed(selected().bumper_forward_m * 100 - actual)}` : '';
+  }
+
+  function readings() {
+    const measurement = stale ? null : selected();
+    $('bumper').textContent = cm(measurement?.bumper_forward_m);
+    $('horizontal').textContent = cm(measurement?.horizontal_m);
+    $('position').textContent = measurement?.base_xyz_m ? `${cm(measurement.base_xyz_m[1])} · ${cm(measurement.base_xyz_m[2])}` : '—';
+    $('camera-depth').textContent = cm(measurement?.depth_m);
+    $('camera-distance').textContent = cm(measurement?.camera_distance_m);
+    if (pick) {
+      $('selection').textContent = measurement ? `픽셀 (${pick.u}, ${pick.v}) · 유효 깊이 ${measurement.pixels}점의 중앙값` : `픽셀 (${pick.u}, ${pick.v})의 유효 깊이 대기 중`;
+    } else {
+      $('selection').textContent = measurement ? '가까운 후보 D1의 3D 중심입니다. 줄자로 표면까지 쟀다면 영상에서도 같은 표면을 찍으세요.' : '가까운 물체 후보 대기 중 · 영상에서 표면을 직접 찍을 수 있습니다.';
+    }
+    buttons();
+  }
+
+  function paint() {
+    if (!current?.decoded) return;
+    canvases.forEach((canvas, index) => {
+      const image = current.decoded[index];
+      if (canvas.width !== image.width || canvas.height !== image.height) {
+        canvas.width = image.width;
+        canvas.height = image.height;
+        canvas.style.aspectRatio = `${image.width}/${image.height}`;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, 0, 0);
+      ctx.font = 'bold 15px system-ui';
+      current.candidates.forEach((target, i) => {
+        const [x, y, w, h] = target.box;
+        const active = !pick && i === 0;
+        ctx.strokeStyle = active ? '#92ffdc' : '#8fe0ed';
+        ctx.lineWidth = active ? 3 : 1;
+        ctx.strokeRect(x, y, w, h);
+        const text = `D${i + 1}  ${cm(target.bumper_forward_m)}`;
+        const labelY = Math.max(18, y);
+        ctx.fillStyle = '#10171a';
+        ctx.fillRect(x, labelY - 17, ctx.measureText(text).width + 8, 18);
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.fillText(text, x + 4, labelY - 4);
+      });
+      if (pick) {
+        const {u, v} = pick;
+        ctx.strokeStyle = '#fff5a0';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(u - 10, v); ctx.lineTo(u + 10, v);
+        ctx.moveTo(u, v - 10); ctx.lineTo(u, v + 10); ctx.stroke();
+      }
+    });
+  }
+
+  async function json(path, params = {}) {
+    const response = await fetch(`${path}?${new URLSearchParams(params)}`, {cache: 'no-store'});
+    const data = await response.json();
+    if (!response.ok || data.error) throw Error(data.error || '측정 화면 연결 오류');
+    return data;
+  }
+
+  async function loadImage(data) {
+    const image = new Image();
+    image.src = `data:image/jpeg;base64,${data}`;
+    await image.decode();
+    return image;
+  }
+
+  async function poll() {
+    if (!frozen && !document.hidden) {
+      const requestRevision = revision;
+      try {
+        const frame = await json('/api/measurement', pick ? query() : {});
+        if (frame.sequence !== current?.sequence) {
+          frame.decoded = await Promise.all([loadImage(frame.images.rgb), loadImage(frame.images.depth)]);
+        } else frame.decoded = current.decoded;
+        if (requestRevision === revision && !frozen) {
+          current = frame;
+          stale = false;
+          $('frames').dataset.stale = 'false';
+          const clock = new Date(Number(frame.stamp) * 1000).toLocaleTimeString('ko-KR', {hour12: false});
+          const condition = !frame.coordinates ? ' · 팔·카메라 좌표 변환 대기' : !frame.floor ? ' · 바닥면 미확인' : ` · 후보 ${frame.candidates.length}개`;
+          $('stream').textContent = `${clock} · 유효 깊이 ${frame.valid_percent}%${condition}`;
+          paint(); readings();
+        }
+      } catch (error) {
+        if (!frozen && requestRevision === revision) {
+          stale = true;
+          $('frames').dataset.stale = 'true';
+          $('stream').textContent = error.message;
+          readings();
+        }
+      }
+    }
+    window.setTimeout(poll, 220);
+  }
+
+  canvases.forEach((canvas) => canvas.addEventListener('click', async (event) => {
+    if (!current || stale || frozen) return;
+    const box = canvas.getBoundingClientRect();
+    const coordinate = (value, start, size, source) => Math.min(source - 1, Math.max(0, Math.floor(source * (value - start) / size)));
+    const seq = current.sequence;
+    pick = {u: coordinate(event.clientX, box.left, box.width, current.width), v: coordinate(event.clientY, box.top, box.height, current.height)};
+    const clickRevision = ++revision;
+    current.point = null;
+    $('auto').setAttribute('aria-pressed', 'false');
+    resetReach(); paint(); readings();
+    try {
+      const frame = await json('/api/measurement', {sequence: seq, ...query()});
+      if (clickRevision === revision && seq === current.sequence) { current.point = frame.point; readings(); }
+    } catch { /* The next live frame can still provide a sample. */ }
+  }));
+
+  $('auto').onclick = () => {
+    if (frozen) return;
+    pick = null; revision++;
+    $('auto').setAttribute('aria-pressed', 'true');
+    resetReach(); paint(); readings();
+  };
+
+  $('freeze').onclick = () => {
+    frozen = !frozen; revision++;
+    $('freeze').setAttribute('aria-pressed', String(frozen));
+    $('freeze').textContent = frozen ? '실시간 재개' : '화면 고정';
+    $('auto').disabled = frozen;
+    if (frozen) $('stream').textContent += ' · 고정';
+    else { stale = true; $('frames').dataset.stale = 'true'; $('stream').textContent = '최신 프레임 대기 중'; }
+    readings();
+  };
+
+  $('reach').onclick = async () => {
+    const requested = revision;
+    const measured = selected().bumper_forward_m;
+    reachPending = true; buttons();
+    $('reach-result').textContent = '손끝 위치 계산 중…';
+    try {
+      const result = await json('/api/reach', {sequence: current.sequence, ...query()});
+      if (requested !== revision) return;
+      const status = !result.reached ? '도달 해를 찾지 못함' : result.clearance_ok ? '손끝 위치 도달 추정' : '간이 바닥·차체 검사에서 걸림';
+      $('reach-result').textContent = `${cm(measured)} 측정점 · ${status} · 위치 잔차 ${cm(result.residual_m)}`;
+    } catch (error) {
+      if (requested === revision) $('reach-result').textContent = error.message;
+    } finally { reachPending = false; buttons(); }
+  };
+
+  $('actual').oninput = buttons;
+  $('record').onsubmit = (event) => {
+    event.preventDefault();
+    const actual = $('actual').valueAsNumber;
+    if (!hasMeasurement() || !Number.isFinite(actual)) return;
+    const estimate = selected().bumper_forward_m;
+    const row = $('sample-rows').insertRow();
+    for (const item of [new Date(Number(current.stamp) * 1000).toLocaleTimeString('ko-KR'), `${actual.toFixed(1)} cm`, cm(estimate), signed(estimate * 100 - actual), $('grasped').value]) {
+      row.insertCell().textContent = item;
+    }
+    $('samples').hidden = false;
+  };
+  poll();
+</script>
+</body>
+</html>

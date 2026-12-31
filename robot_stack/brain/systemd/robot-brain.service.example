@@ -1,0 +1,21 @@
+# Robot brain services (skill server :8765, hub :8768, places editor :8766) on the real robot, started together with
+# the SCOUT dashboard (:8080): starting the dashboard (boot, restart) starts this; stopping or restarting it does the
+# same here (PartOf). Install:  cp brain/systemd/robot-brain.service ~/.config/systemd/user/ &&
+#   systemctl --user daemon-reload && systemctl --user enable robot-brain.service
+# Manual control still works: brain/services.sh start|stop|status (it ignores stale pid files after a reboot).
+[Unit]
+Description=Robot brain services (skill :8765, hub :8768, places editor :8766) with the SCOUT dashboard
+After=scout-dashboard.service
+PartOf=scout-dashboard.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=%h/capstone_release/robot_stack/brain
+ExecStart=/bin/bash %h/capstone_release/robot_stack/brain/services.sh start
+ExecStop=/bin/bash %h/capstone_release/robot_stack/brain/services.sh stop
+TimeoutStartSec=60
+TimeoutStopSec=20
+
+[Install]
+WantedBy=scout-dashboard.service

@@ -1,0 +1,4 @@
+FROM capstone-curobo-runtime:thor
+# SAM3 keeps its existing isolated .venv-sam3 interpreter and checkpoint.
+# Its worker is spawned by the small resident socket supervisor.
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1

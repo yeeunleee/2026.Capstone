@@ -1,0 +1,80 @@
+{
+  "base_link": {
+    "triangles": 84590,
+    "spheres": 144,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 0
+  },
+  "link1": {
+    "triangles": 38084,
+    "spheres": 97,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 0
+  },
+  "link2": {
+    "triangles": 366077,
+    "spheres": 18,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 0
+  },
+  "link3": {
+    "triangles": 133976,
+    "spheres": 12,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 0
+  },
+  "link4": {
+    "triangles": 33179,
+    "spheres": 83,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 0
+  },
+  "link5": {
+    "triangles": 33715,
+    "spheres": 79,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 0
+  },
+  "link6": {
+    "triangles": 1200,
+    "spheres": 25,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 24
+  },
+  "flange_link": {
+    "triangles": 5455,
+    "spheres": 17,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 16
+  },
+  "gripper_base": {
+    "triangles": 112467,
+    "spheres": 58,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 0
+  },
+  "gripper_link1": {
+    "triangles": 10600,
+    "spheres": 37,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 0
+  },
+  "gripper_link2": {
+    "triangles": 10600,
+    "spheres": 32,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 0
+  },
+  "d435_body": {
+    "triangles": 2304,
+    "spheres": 33,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 32
+  },
+  "d435_mount": {
+    "triangles": 23169,
+    "spheres": 81,
+    "uncovered_surface_triangles": 0,
+    "supplemental_spheres": 80
+  }
+}

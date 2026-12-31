@@ -1,0 +1,21 @@
+model: floor-web-effa37d6d22a267195ec8201.pt
+classes:
+- bottle
+- can
+- cup
+- plastic bag
+- paper
+- cardboard box
+- wallet
+- cell phone
+- keys
+- sunscreen stick
+- cosmetic container
+max_hz: 1.0
+confidence: 0.35
+half: true
+max_det: 30
+image_size: 512
+optical_frame: camera_color_optical_frame
+max_observation_age_s: 0.75
+input_enabled: false

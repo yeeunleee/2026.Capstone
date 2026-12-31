@@ -1,0 +1,20 @@
+{
+  "planning_frame": "piper_base_link",
+  "target_id": "historical-recorded-object",
+  "object_path": "robot_stack/grasp_skill/fixtures/object.npz",
+  "scene_path": "robot_stack/grasp_skill/fixtures/map.npz",
+  "start_joints": [
+    -0.17111207986552407,
+    0.566970207510358,
+    -0.5256087374521681,
+    0.02483603525587931,
+    0.7101919259290127,
+    0.051070386028041245
+  ],
+  "plan_path": "robot_stack/grasp_skill/fixtures/historical_plan.json",
+  "confidence_threshold": 0.7,
+  "fast": true,
+  "stop_after": "lift",
+  "max_age_s": 30.0,
+  "operation": "generate"
+}

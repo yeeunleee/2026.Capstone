@@ -1,0 +1,13 @@
+[Unit]
+Description=SCOUT user web on port 8770
+After=robot-brain.service network-online.target
+Wants=scout-user-stt.service
+
+[Service]
+WorkingDirectory=%h/capstone_release/robot_stack
+ExecStart=%h/capstone_release/robot_stack/brain/.venv/bin/python -u -B brain/user_web.py --host 127.0.0.1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

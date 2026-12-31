@@ -1,0 +1,44 @@
+# Identified hardware. Do not copy the old bimanual camera/CAN mapping here.
+[piper]
+adapter_serial = "REPLACE_WITH_PIPER_ADAPTER_SERIAL"
+bitrate = 1000000
+tx_queue_len = 64
+freshness_s = 0.25
+firmware_policy = "require_v189"
+# Operator confirmed normal operation on S-V1.8-2 (previous arm, 2026-11-11) and on
+# S-V1.5-8 (arm attached 2026-11-24; joint feedback, limits and gripper checked 2026-11-25).
+# Exact match only; joint feedback, limit readback and range checks still apply.
+# Firmware is never upgraded or reset by this software.
+allowed_firmware = ["S-V1.8-2", "S-V1.5-8"]
+# The gripper works (CAN command mode required for its position target, 2026-11-25),
+# but arm moves never command it and do not require its torque: it may be released
+# (disabled) while the arm moves. Gripper commands go through control_center/gripper_control.py.
+gripper_required = false
+
+[teleop]
+joint_step_deg = 0.5
+gripper_step_mm = 1.0
+speed_percent = 10
+gripper_force_n = 1.0
+rate_hz = 20.0
+max_jog_hz = 5.0
+idle_hold_s = 0.25
+gripper_min_m = 0.0
+gripper_max_m = 0.08
+
+[camera]
+serial = "REPLACE_WITH_D435_SERIAL"
+model = "Intel RealSense D435"
+width = 640
+height = 480
+fps = 30
+warmup_s = 2.0
+duration_s = 30.0
+minimum_fps_ratio = 0.9
+preview_hz = 10.0
+host = "127.0.0.1"
+web_port = 9090
+grpc_port = 9876
+
+[paths]
+log_dir = "logs"

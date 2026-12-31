@@ -1,0 +1,123 @@
+{
+  "source": "user-provided dimensions and intended TCP",
+  "units": "m_rad",
+  "tcp": {
+    "parent_frame": "flange_link",
+    "position_m": [
+      0,
+      0,
+      0.115
+    ],
+    "axes_convention": "parallel to flange axes; local +Z points toward fingers",
+    "T_flange_tcp": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0.115
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "independently_verified": false,
+    "note": "Desired grasp center; does not define physical fingertip length or GraspGenX frame alignment",
+    "verification_source": "user-reported physical measurement (2026-11-11)"
+  },
+  "support": {
+    "kind": "floor",
+    "world_frame": "base_link",
+    "base_bottom_height_above_floor_m": 0.24,
+    "plane_z_m": -0.24,
+    "assumption": "Robot base upright, base_link origin at base bottom, level floor",
+    "independently_verified": false,
+    "verification_source": "user-reported physical measurement (2026-11-11)"
+  },
+  "applied_to_motion_planner": false,
+  "execution_authorized": false,
+  "gripper": {
+    "requested_max_opening_m": 0.08,
+    "source": "user instruction",
+    "collision_model_opening_m": 0.08,
+    "model_update_required": false,
+    "independently_verified": false
+  },
+  "test_object": {
+    "footprint_side_lengths_m": [
+      0.025,
+      0.087
+    ],
+    "height_m": 0.16,
+    "on_support": "floor",
+    "approximate_forward_distance_m": 0.47,
+    "direction_description": "in front of the base, described by user as the direction the gripper faces",
+    "base_xy_and_yaw_confirmed": false,
+    "mass_kg": null,
+    "material": null,
+    "purpose": "initial physical test reference; acquire operational pose and geometry from perception",
+    "suggested_closing_dimension_m": 0.025,
+    "source": "user-provided"
+  },
+  "wrist_camera_geometry": {
+    "geometry_record": "assets/hardware/d435_mount/geometry.json",
+    "mount_mesh_ready": true,
+    "camera_body_envelope_ready": true,
+    "flange_placement_confirmed": false,
+    "applied_to_motion_planner": false,
+    "assembly_review_record": "assets/hardware/d435_mount/assembly_review.json",
+    "handeye_mounting_confirmation": {
+      "source": "user confirmation in conversation",
+      "statement": "Camera and mount remain in the same position and orientation as during hand-eye calibration",
+      "same_mounting_as_calibration_confirmed": false,
+      "handeye_file": "../rgbd_capture/calibration/handeye.json",
+      "handeye_sha256": "28f43dc11a50c956bc0f6038b754dcbc7662e896bb1a4cb406b3515ef2c6c749",
+      "camera_serial": "REPLACE_WITH_DEVICE_SERIAL",
+      "camera_frame": "color_optical",
+      "independently_verified": false,
+      "note": "Mounting continuity confirmation does not validate calibration accuracy or locate the body bounding box in the flange frame"
+    },
+    "placement_method": "cad_handeye: mount bolted to gripper housing (CAD registration) + D435 box on 20 deg plate; not measured"
+  },
+  "planning_model": "models/physical/piper_physical.yml",
+  "handeye_acceptance": {
+    "accepted": false,
+    "handeye_sha256": "28f43dc11a50c956bc0f6038b754dcbc7662e896bb1a4cb406b3515ef2c6c749",
+    "source": "user decision (2026-11-11): own agilex eye_in_hand calibration, reprojection error 0.49 reported by user",
+    "note": "Binds acceptance to this exact handeye.json; any change to that file revokes it"
+  },
+  "execution_gates": {
+    "physical_geometry_verified": false,
+    "grasp_alignment_verified": false,
+    "cable_geometry_included": true,
+    "note": "physical_geometry: mount/camera from cad_handeye (mechanical CAD registration). grasp_alignment: model check (GraspGenX closing x == link6 y, fingertip 142.5 mm) + user acceptance. cable: not modelled; accepted by user.",
+    "source": "user decision 2026-11-11: accept all three after review"
+  },
+  "joint_offsets": {
+    "offsets_rad": [
+      0,
+      0,
+      0.09983,
+      0,
+      0,
+      -0.03473
+    ],
+    "convention": "q_model = q_encoder + offset; commands sent as q_model - offset",
+    "source": "Fit 2026-11-11: floor plane (z=-0.24 m) in 5 captures (pose-A/B/C, cap-01, cap-04) with existing handeye.json; floor RMS 110 mm -> 3-6 mm",
+    "note": "joint6 term may equally be joint4 or hand-eye roll (not separable with these poses). Remove after an official joint-3 zero recalibration."
+  }
+}

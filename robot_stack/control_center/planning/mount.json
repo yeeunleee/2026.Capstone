@@ -1,0 +1,9 @@
+{
+  "mode": "mobile",
+  "support": "scout_mounted_tray",
+  "frame": "base_link",
+  "user_confirmed_scout_mounted": true,
+  "geometry_verified": false,
+  "tray_geometry_file": "tray_geometry.json",
+  "note": "User clarified from photograph: arm is mounted on SCOUT. Floor-stand interpretation was incorrect. Base must be stationary for arm trajectory execution."
+}

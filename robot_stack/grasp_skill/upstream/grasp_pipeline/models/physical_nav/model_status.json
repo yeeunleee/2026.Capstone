@@ -1,0 +1,157 @@
+{
+  "urdf_sha256": "acaf831c03d5656cc3f8350feb513065528906d35de43443322e59f10134ab51",
+  "source": "robot_stack/grasp_skill/upstream/rgbd_capture/models/piper_visual",
+  "nominal_aperture_m": 0.08,
+  "tool_frame": "grasp_tcp",
+  "camera_geometry_included": true,
+  "physical_geometry_verified": true,
+  "dynamics_verified": false,
+  "execution_authorized": false,
+  "reason": "Collision geometry from mechanical CAD registration (cad_handeye); perception uses handeye.json with joint offsets",
+  "aperture_m": 0.08,
+  "floor_z_m": -0.24,
+  "T_flange_body": [
+    [
+      0.34202,
+      0.0,
+      -0.939693,
+      -0.07453540439999999
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      -0.030000000000000002
+    ],
+    [
+      0.939693,
+      0.0,
+      0.34202,
+      0.02591272354
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_flange_mount": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "cable_geometry_included": true,
+  "tcp_verified": true,
+  "support_verified": true,
+  "handeye_verified": false,
+  "handeye_independently_verified": false,
+  "handeye_acceptance": {
+    "accepted": false,
+    "handeye_sha256": "2972dd60ea50a10cb6152a459de51d3a6539930a5a6088d8c3bb78dc9f3dc295",
+    "scope": "Supervised grasp test explicitly requested by user on 2026-11-23 with this exact CAD matrix",
+    "source": "User request: \uc9c0\uae08 \ub9cc\ub4e0 \ud589\ub82c \uadf8\ub300\ub85c \uc0ac\uc6a9\ud574\uc11c",
+    "independently_verified": false,
+    "known_validation": {
+      "reprojection_rms_px": 11.6316947032,
+      "matched_3d_rms_mm": 13.5717298126,
+      "note": "Combined observation error, not hand-eye-only accuracy"
+    },
+    "test_was_authorized": true,
+    "test_outcome": "Failed near-view alignment check after above-object approach; not accepted for further descent or closing",
+    "test_result": "runs/chocolate-grasp-cad-20261123/test-result.json"
+  },
+  "grasp_alignment_verified": true,
+  "grasp_generator_nominal_aperture_m": 0.07,
+  "joint_offsets_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "execution_joint_limits_rad": [
+    [
+      -2.6179938779914944,
+      2.6179938779914944
+    ],
+    [
+      0.0,
+      3.141592653589793
+    ],
+    [
+      -2.9670597283903604,
+      0.0
+    ],
+    [
+      -1.7453292519943295,
+      1.7453292519943295
+    ],
+    [
+      -1.2217304763960306,
+      1.2217304763960306
+    ],
+    [
+      -2.0943951023931953,
+      2.0943951023931953
+    ]
+  ],
+  "config_sha256": "a849b982edf9d9a79e820654019eb274dcd2f7d7c422f13575542f4ca93ef284",
+  "handeye_sha256": "2972dd60ea50a10cb6152a459de51d3a6539930a5a6088d8c3bb78dc9f3dc295",
+  "T_graspbase_tool": [
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.10250000170618295
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "sources": {
+    "robot_stack/grasp_skill/upstream/grasp_pipeline/calibration/physical_setup_cad_gap3mm_test.json": "7dfbac6545685cea2c279333d6582005dee315a8256a7b480f68ae7d7d45123b",
+    "robot_stack/grasp_skill/upstream/grasp_pipeline/calibration/handeye_cad_gap3mm.json": "2972dd60ea50a10cb6152a459de51d3a6539930a5a6088d8c3bb78dc9f3dc295",
+    "robot_stack/grasp_skill/upstream/grasp_pipeline/assets/hardware/d435_mount/cad_handeye/mount_in_link6_m.stl": "521455f4a57191adb82d3c777b07ec7f04e99d68885f91bdc70036df44bb3c68",
+    "robot_stack/grasp_skill/upstream/grasp_pipeline/assets/hardware/d435_mount/cad_handeye/d435_body_box_m.stl": "0e7979c16d38b40581b7444ca5c97c6f5eb7e7208b6a5539074ea4e2048e991e",
+    "robot_stack/grasp_skill/upstream/grasp_pipeline/assets/hardware/d435_mount/cad_handeye/T_link6_camera.json": "19fc8318b5c7fd51ecbf5de8571ac41bf985c0bbe6cd2de9a84ab5c51755a91f",
+    "robot_stack/grasp_skill/upstream/rgbd_capture/runs/live-view-20261105-160219/native.npz": "84c333d06271868d57c04d99c7c7e65f0bfd1a9a4a82cccf2f3d8143963995b2"
+  }
+}

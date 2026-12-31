@@ -1,0 +1,36 @@
+schema_version: 1
+frames:
+  global: map
+  local: odom
+  mobile_base: base_link
+  arm_base: piper_base_link
+perception:
+  objects: /perception/objects
+  camera_objects: /perception/objects_camera
+  message: vision_msgs/msg/Detection3DArray
+  enable_service: /perception/input/enable
+  max_target_age_s: 0.75
+movement:
+  plan_action: /nav2_baseline/compute_path_to_pose
+  navigate_action: /nav2_baseline/navigate_to_pose
+  base_odometry: /odom
+  output_velocity: /nav2_baseline/cmd_vel
+  hardware_velocity_verified_by_integration: false
+grasp:
+  action: /skills/grasp
+  health_service: /skills/grasp/health
+  detection_owner: grasp_team
+  # This target hint contract is a proposal, not an implemented grasp-team API.
+  target_hint: [target_id, class_name, observation_stamp, target_pose_in_map]
+  redetection_adapter_ready: false
+  full_grasp_validated: false
+mission:
+  dispatch_enabled: false
+  target_floor_validation_ready: false
+  approach_reachability_calibrated: false
+  localization_quality_gate_ready: false
+  base_arm_interlock_ready: false
+  control_arbitration_ready: false
+  stopped_linear_mps: 0.01
+  stopped_angular_rps: 0.02
+  stopped_hold_s: 1.0

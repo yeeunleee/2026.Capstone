@@ -1,0 +1,158 @@
+{
+  "source": "Official old PiPER URDF arm kinematics, existing wrist CAD geometry, supplied hand-eye matrix; user request 2026-11-25",
+  "units": "m_rad",
+  "tcp": {
+    "parent_frame": "flange_link",
+    "position_m": [
+      0,
+      0,
+      0.115
+    ],
+    "axes_convention": "parallel to flange axes; local +Z points toward fingers",
+    "T_flange_tcp": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0.115
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "independently_verified": false,
+    "note": "Desired grasp center; does not define physical fingertip length or GraspGenX frame alignment",
+    "verification_source": "user-reported physical measurement (2026-11-11)"
+  },
+  "support": {
+    "kind": "floor",
+    "world_frame": "base_link",
+    "base_bottom_height_above_floor_m": 0.24,
+    "plane_z_m": -0.24,
+    "assumption": "Robot base upright, base_link origin at base bottom, level floor",
+    "independently_verified": false,
+    "verification_source": "user-reported physical measurement (2026-11-11)"
+  },
+  "applied_to_motion_planner": false,
+  "execution_authorized": false,
+  "gripper": {
+    "requested_max_opening_m": 0.08,
+    "source": "user instruction",
+    "collision_model_opening_m": 0.08,
+    "model_update_required": false,
+    "independently_verified": false
+  },
+  "test_object": {
+    "description": "User-selected brown chocolate container at lower left of RGB image",
+    "source": "Live RGB-D required; previous object dimensions and pose not reused",
+    "mass_kg": null
+  },
+  "wrist_camera_geometry": {
+    "geometry_record": "assets/hardware/d435_mount/geometry.json",
+    "mount_mesh_ready": true,
+    "camera_body_envelope_ready": true,
+    "flange_placement_confirmed": false,
+    "applied_to_motion_planner": false,
+    "assembly_review_record": "assets/hardware/d435_mount/assembly_review.json",
+    "handeye_mounting_confirmation": {
+      "source": "User selected official old URDF on the same hardware",
+      "statement": "Same optical matrix and wrist CAD mounting; only arm kinematics switched",
+      "same_mounting_as_calibration_confirmed": false,
+      "handeye_file": "grasp_pipeline/calibration/handeye_floorfit_urdf_old_20261125.json",
+      "handeye_sha256": "6f33cfa29c30934d3c3fa9812413c946daa9489c7582a3ce24e5dfb13f33be62",
+      "camera_serial": "REPLACE_WITH_DEVICE_SERIAL",
+      "camera_frame": "color_optical",
+      "independently_verified": false,
+      "note": "Mounting continuity confirmation does not validate calibration accuracy or locate the body bounding box in the flange frame"
+    },
+    "placement_method": "cad_handeye: mount bolted to gripper housing (CAD registration) + D435 box on 20 deg plate; not measured"
+  },
+  "planning_model": "models/physical_urdf_old_20261125/piper_physical.yml",
+  "handeye_acceptance": {
+    "accepted": false,
+    "handeye_sha256": "6f33cfa29c30934d3c3fa9812413c946daa9489c7582a3ce24e5dfb13f33be62",
+    "scope": "Use unchanged supplied optical transform with official old URDF and zero additional joint offsets",
+    "source": "Explicit user request 2026-11-25",
+    "independently_verified": false
+  },
+  "execution_gates": {
+    "physical_geometry_verified": false,
+    "grasp_alignment_verified": false,
+    "cable_geometry_included": true,
+    "note": "physical_geometry: mount/camera from cad_handeye (mechanical CAD registration). grasp_alignment: model check (GraspGenX closing x == link6 y, fingertip 142.5 mm) + user acceptance. cable: not modelled; accepted by user.",
+    "source": "user decision 2026-11-11: accept all three after review"
+  },
+  "joint_offsets": {
+    "offsets_rad": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "offsets_deg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "convention": "q_model = q_encoder; official old URDF already defines the old joint-zero convention",
+    "source": "Official old URDF selected; do not apply source-researcher -2/+2 offsets",
+    "independently_verified": false
+  },
+  "execution_joint_limits": {
+    "encoder_limits_rad": [
+      [
+        -2.6179938779914944,
+        2.6179938779914944
+      ],
+      [
+        0,
+        3.141592653589793
+      ],
+      [
+        -2.9670597283903604,
+        0
+      ],
+      [
+        -1.7453292519943295,
+        1.7453292519943295
+      ],
+      [
+        -1.2217304763960306,
+        1.2217304763960306
+      ],
+      [
+        -2.0943951023931953,
+        2.0943951023931953
+      ]
+    ],
+    "source": "Intersection of replacement-arm firmware readback and existing PiperSession SDK limits",
+    "report": "grasp_pipeline/runs/chocolate-grasp-cad-20261123/hold_current_pose.json",
+    "report_sha256": "f304f0a03f0087fbe26fe0c2ed781f6d581825c2026c4fb3efa90b40a356773c"
+  },
+  "arm_kinematics": {
+    "urdf_path": "../assets/robots/piper_old/piper_description_old.urdf",
+    "sha256": "7c5eab601abe69b8e2496a6d04f527f3cd7d84085e08ce14c5028c9d33a6f06e",
+    "source_url": "https://github.com/agilexrobotics/piper_ros/blob/ac41fcbcdda598f01b51cf6175ed9a24d0dacadc/src/piper_description/urdf/piper_description_old.urdf",
+    "geometry_policy": "Existing local-link AgileX CAD meshes and gripper retained; official old joint1..6 origin/axis/limits copied verbatim"
+  }
+}

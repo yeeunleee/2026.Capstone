@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/agilexrobotics/piper_ros",
+  "commit": "ac41fcbcdda598f01b51cf6175ed9a24d0dacadc",
+  "source_url": "https://github.com/agilexrobotics/piper_ros/blob/ac41fcbcdda598f01b51cf6175ed9a24d0dacadc/src/piper_description/urdf/piper_description_old.urdf",
+  "local_sha256": "7c5eab601abe69b8e2496a6d04f527f3cd7d84085e08ce14c5028c9d33a6f06e",
+  "normalization": "CRLF normalized to LF; XML values unchanged",
+  "firmware": "before S-V1.6-3",
+  "physical_geometry": "Existing local-link AgileX CAD meshes and gripper retained; official old joint1..6 origin/axis/limits copied verbatim"
+}

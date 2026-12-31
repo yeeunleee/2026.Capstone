@@ -1,0 +1,122 @@
+{
+  "step_file": "end-effector-camera-mount-d435i-centered.STEP",
+  "step_sha256": "ca1eea1299f350034cb56577e942974156f7a8779e792ec559c6216abdd5218d",
+  "source_length_unit": "mm",
+  "solid_count": 1,
+  "brep_face_count": 88,
+  "mesh_file": "mount_cad_m.stl",
+  "mesh_unit": "m",
+  "mesh_frame": "original STEP coordinates scaled to metres; NOT flange frame",
+  "bounds_cad_m": [
+    [
+      -0.032284464687108994,
+      0.14536035060882568,
+      -0.1902018040418625
+    ],
+    [
+      0.06477703899145126,
+      0.21951045095920563,
+      -0.14171208441257477
+    ]
+  ],
+  "aabb_extent_m": [
+    0.09706150367856026,
+    0.07415010035037994,
+    0.04848971962928772
+  ],
+  "triangles": 4619,
+  "mesh_watertight": false,
+  "T_flange_mount": [
+    [
+      0.15085579876043947,
+      -0.9885512471647921,
+      -0.0029912255088892425,
+      0.1294496478384825
+    ],
+    [
+      -0.9885032071201029,
+      -0.15087828923124882,
+      0.009854487841697996,
+      0.023860004746801597
+    ],
+    [
+      -0.01019298155874081,
+      0.0014702433404557747,
+      -0.9999469867712227,
+      -0.16738925636359644
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "assembly_pose_verified": false,
+  "camera": {
+    "model": "RealSense D435",
+    "source_url": "https://www.realsenseai.com/wp-content/uploads/2024/10/Intel-RealSense-D400-Series-Datasheet-October-2024.pdf",
+    "table": "3-52, page 71",
+    "body_axes": [
+      "width",
+      "height",
+      "depth"
+    ],
+    "nominal_dimensions_m": [
+      0.09,
+      0.025,
+      0.025
+    ],
+    "maximum_dimensions_m": [
+      0.09015,
+      0.02515,
+      0.02515
+    ],
+    "body_envelope_mesh": "d435_body_envelope_m.stl",
+    "mesh_origin": "body bounding box center",
+    "optical_frame_is_body_frame": false,
+    "T_flange_body": [
+      [
+        0.15078596770763397,
+        0.9238904118537903,
+        0.3516960144042969,
+        -0.07019319569319486
+      ],
+      [
+        -0.9884505271911621,
+        0.1463516354560852,
+        0.039328280836343765,
+        -0.039051603196188805
+      ],
+      [
+        -0.015136269852519035,
+        -0.3535642921924591,
+        0.9352877736091614,
+        0.004865867192856966
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "cable_connector_geometry_included": false,
+    "handeye_mounting_confirmation": {
+      "source": "user confirmation in conversation",
+      "statement": "Camera and mount remain in the same position and orientation as during hand-eye calibration",
+      "same_mounting_as_calibration_confirmed": true,
+      "handeye_file": "../rgbd_capture/calibration/handeye.json",
+      "handeye_sha256": "28f43dc11a50c956bc0f6038b754dcbc7662e896bb1a4cb406b3515ef2c6c749",
+      "camera_serial": "REPLACE_WITH_DEVICE_SERIAL",
+      "camera_frame": "color_optical",
+      "independently_verified": false,
+      "note": "Mounting continuity confirmation does not validate calibration accuracy or locate the body bounding box in the flange frame"
+    }
+  },
+  "applied_to_robot_model": true,
+  "execution_authorized": false,
+  "assembly_review_file": "assembly_review.json",
+  "applied_model": "models/physical/piper_physical.yml",
+  "placement_method": "Nominal: STEP rear bolt plane, official D435 depth datum, factory extrinsics and existing hand-eye"
+}

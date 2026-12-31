@@ -1,0 +1,11 @@
+{
+  "detection_probability": 0.75,
+  "clutter_per_m2": 0.1,
+  "birth_per_m2": 0.02,
+  "map_sigma_m": 0.15,
+  "measurement_sigma_m": 0.1,
+  "confirmation_probability": 0.95,
+  "correlation_distance_m": 0.35,
+  "correlation_angle_rad": 0.2617993877991494,
+  "stale_after_s": 10.0
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- XLeRobot derivative, Apache-2.0. Unverified standalone geometry; no Piper transform. -->
+<robot name="raskog_single_tray"><link name="tray_link">
+<visual><geometry><mesh filename="tray_bottom.stl"/></geometry><material name="tray"><color rgba="0.25 0.3 0.35 1"/></material></visual>
+<collision><geometry><mesh filename="tray_bottom.stl"/></geometry></collision>
+</link></robot>

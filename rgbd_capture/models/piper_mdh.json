@@ -1,0 +1,73 @@
+{
+  "model": "piper",
+  "convention": "Rx(alpha) Tx(a) Rz(q+offset) Tz(d)",
+  "source": "https://github.com/agilexrobotics/pyAgxArm",
+  "documented_sdk_commit": "799b8412fbe8b9156bc9892d3dbeb2df7e98be71",
+  "commit_note": "Commit documented by piper_realsense/README.ko.md; installed distribution lacks direct_url metadata. Numeric parameters were extracted from the installed constants file and fingerprinted below.",
+  "source_installed_version": "1.0.0",
+  "source_constants_sha256": "aa43cd6543a526ddb8b74ee15b4aa4bce6d7741fc23508cd5b73036c30e0ff0b",
+  "mdh": [
+    [
+      0.123,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.5707963267948966,
+      -3.0058060377846343
+    ],
+    [
+      0.0,
+      0.28502999999999995,
+      0.0,
+      -1.793849405199772
+    ],
+    [
+      0.25075,
+      -0.02198,
+      1.5707963267948966,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.5707963267948966,
+      0.0
+    ],
+    [
+      0.091,
+      0.0,
+      1.5707963267948966,
+      0.0
+    ]
+  ],
+  "limits_rad": [
+    [
+      -2.6179938779914944,
+      2.6179938779914944
+    ],
+    [
+      0.0,
+      3.141592653589793
+    ],
+    [
+      -2.9670597283903604,
+      0.0
+    ],
+    [
+      -1.7453292519943295,
+      1.7453292519943295
+    ],
+    [
+      -1.2217304763960306,
+      1.2217304763960306
+    ],
+    [
+      -2.0943951023931953,
+      2.0943951023931953
+    ]
+  ]
+}

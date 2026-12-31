@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장소 편집</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#fff; --ink:#1d2330; --muted:#6b7280; --line:#dfe3ea; --accent:#2563eb; --warn:#b45309; --danger:#dc2626; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.4 system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color:var(--ink); background:var(--bg); height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0 8px 0 0; }
+  select, button, input { font:inherit; }
+  select, input { border:1px solid var(--line); border-radius:6px; padding:5px 7px; background:#fff; }
+  button { border:1px solid var(--line); background:#fff; border-radius:6px; padding:6px 10px; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.on { background:#dbeafe; border-color:var(--accent); color:var(--accent); }
+  #status { margin-left:auto; color:var(--muted); }
+  #status.dirty { color:var(--warn); font-weight:600; }
+  main { flex:1; display:flex; min-height:0; }
+  #wrap { flex:1; position:relative; min-width:0; }
+  canvas { width:100%; height:100%; display:block; cursor:grab; background:#cdcdcd; }
+  #hint { position:absolute; left:10px; bottom:10px; background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:6px; padding:6px 9px; color:var(--muted); font-size:12px; }
+  aside { width:340px; background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:10px; }
+  .item { border:1px solid var(--line); border-radius:8px; padding:8px; margin-bottom:8px; }
+  .item.sel { border-color:var(--accent); box-shadow:0 0 0 2px #dbeafe; }
+  .row { display:flex; gap:6px; align-items:center; margin-top:6px; }
+  .row label { width:34px; color:var(--muted); font-size:12px; }
+  .row input { flex:1; min-width:0; }
+  .name { font-weight:600; width:100%; }
+  .warn { color:var(--warn); font-size:12px; margin-top:4px; }
+  .del { color:var(--danger); }
+  .empty { color:var(--muted); padding:12px 4px; }
+  @media (max-width: 760px) { main { flex-direction:column; } aside { width:auto; height:40vh; border-left:0; border-top:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>장소 편집</h1>
+  <select id="map"></select>
+  <select id="set"><option value="real">실제 로봇 (places.json)</option><option value="sim">가상 로봇 (places.sim.json)</option></select>
+  <button id="add">＋ 지도에서 추가</button>
+  <button id="addRobot">로봇 위치에 추가</button>
+  <button id="fit">전체 보기</button>
+  <button id="save" class="primary">저장</button>
+  <span id="status">불러오는 중…</span>
+</header>
+<main>
+  <div id="wrap"><canvas id="cv"></canvas>
+    <div id="hint">휠: 확대/축소 · 빈 곳 끌기: 이동 · 장소 끌기: 위치 · 화살표 끝 점 끌기: 방향 · 빨간 화살표: 로봇</div></div>
+  <aside id="list"></aside>
+</main>
+<script>
+const H = {};
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+let meta = null, img = null, pix = null, places = {}, robot = null, sel = null, dirty = false, addMode = false;
+let view = { s: 1, ox: 0, oy: 0 }, drag = null;
+
+const api = (p, opt = {}) => fetch(p, { ...opt, headers: { ...H, ...(opt.headers || {}) } })
+  .then(async r => { if (r.status === 401) { location.replace('/'); throw new Error('로그인이 필요합니다'); }
+    const j = r.headers.get('content-type')?.includes('json') ? await r.json() : r; if (!r.ok) throw new Error(j.error || r.status); return j; });
+
+function setDirty(v) { dirty = v; const s = $('status'); s.textContent = v ? '저장하지 않은 변경 있음' : '저장됨'; s.className = v ? 'dirty' : ''; }
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+// world <-> image pixel <-> screen
+const w2i = (x, y) => [(x - meta.xmin) / meta.res, meta.height - (y - meta.ymin) / meta.res];
+const i2w = (u, v) => [meta.xmin + u * meta.res, meta.ymin + (meta.height - v) * meta.res];
+const i2s = (u, v) => [u * view.s + view.ox, v * view.s + view.oy];
+const s2i = (X, Y) => [(X - view.ox) / view.s, (Y - view.oy) / view.s];
+const w2s = (x, y) => i2s(...w2i(x, y));
+const s2w = (X, Y) => i2w(...s2i(X, Y));
+
+function cellState(x, y) {
+  const [u, v] = w2i(x, y).map(Math.floor);
+  if (u < 0 || v < 0 || u >= meta.width || v >= meta.height) return 'outside';
+  const k = (v * meta.width + u) * 4, g = pix[k];
+  return g > 240 ? 'free' : (g < 80 ? 'wall' : 'unknown');
+}
+
+function resize() { const r = cv.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); if (meta && !view.s) fit(); draw(); }
+function fit() { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) { requestAnimationFrame(fit); return; } if (cv.width !== Math.round(r.width * devicePixelRatio)) { resize(); } view.s = Math.min(r.width / meta.width, r.height / meta.height) * 0.95; view.ox = (r.width - meta.width * view.s) / 2; view.oy = (r.height - meta.height * view.s) / 2; draw(); }
+
+function arrow(x, y, yaw, color, fill, size = 16) {
+  const [X, Y] = w2s(x, y), c = Math.cos(yaw), s = Math.sin(yaw);
+  ctx.beginPath(); ctx.moveTo(X + size * c, Y - size * s);
+  ctx.lineTo(X + size * 0.55 * Math.cos(yaw + 2.5), Y - size * 0.55 * Math.sin(yaw + 2.5));
+  ctx.lineTo(X + size * 0.55 * Math.cos(yaw - 2.5), Y - size * 0.55 * Math.sin(yaw - 2.5)); ctx.closePath();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = color; ctx.fillStyle = color; fill ? ctx.fill() : ctx.stroke();
+}
+const handlePos = p => { const [X, Y] = w2s(p.x, p.y); return [X + 30 * Math.cos(p.yaw), Y - 30 * Math.sin(p.yaw)]; };
+
+function draw() {
+  if (!meta) return; const r = cv.getBoundingClientRect(); ctx.clearRect(0, 0, r.width, r.height);
+  ctx.imageSmoothingEnabled = view.s < 2; ctx.drawImage(img, view.ox, view.oy, meta.width * view.s, meta.height * view.s);
+  const m = 1 / meta.res * view.s; // px per metre
+  if (m > 18) { ctx.strokeStyle = 'rgba(120,130,200,.18)'; ctx.lineWidth = 1;
+    const [x0, y1] = s2w(0, 0), [x1, y0] = s2w(r.width, r.height);
+    for (let x = Math.ceil(x0); x <= x1; x++) { const [X] = w2s(x, 0); ctx.beginPath(); ctx.moveTo(X, 0); ctx.lineTo(X, r.height); ctx.stroke(); }
+    for (let y = Math.ceil(y0); y <= y1; y++) { const [, Y] = w2s(0, y); ctx.beginPath(); ctx.moveTo(0, Y); ctx.lineTo(r.width, Y); ctx.stroke(); } }
+  if (robot && (!robot.map_id || robot.map_id === meta.map_id)) arrow(robot.x, robot.y, robot.yaw, '#dc2626', true, 18);
+  ctx.font = '600 13px system-ui, "Apple SD Gothic Neo", sans-serif';
+  for (const [name, p] of Object.entries(places)) {
+    const st = p._stand; if (st && st.ok && st.shift > 0.05) { const [SX, SY] = w2s(st.x, st.y), [PX, PY] = w2s(p.x, p.y);
+      ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(SX, SY); ctx.lineTo(PX, PY); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(SX, SY, 5, 0, 7); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2; ctx.stroke(); }
+    const [X, Y] = w2s(p.x, p.y), on = name === sel, bad = cellState(p.x, p.y) !== 'free' || (st && (!st.ok || st.shift > 0.05));
+    const col = bad ? '#b45309' : (on ? '#1d4ed8' : '#2563eb');
+    ctx.beginPath(); ctx.arc(X, Y, on ? 8 : 6, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+    const [hx, hy] = handlePos(p); ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(hx, hy); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(hx, hy, on ? 5 : 3.5, 0, 7); ctx.fillStyle = on ? '#1d4ed8' : '#93c5fd'; ctx.fill();
+    const label = (bad ? '⚠ ' : '') + name, tw = ctx.measureText(label).width;
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(X + 10, Y - 22, tw + 8, 18); ctx.fillStyle = col; ctx.fillText(label, X + 14, Y - 8);
+  }
+  // scale bar
+  const len = m >= 40 ? 1 : (m >= 8 ? 5 : 10); ctx.fillStyle = '#1d2330'; ctx.fillRect(14, r.height - 46, len * m, 4); ctx.font = '12px system-ui'; ctx.fillText(len + ' m', 14, r.height - 52);
+}
+
+async function updateStand(name) {
+  const p = places[name]; if (!p) return;
+  try { const r = await api(`/api/stand?map=${encodeURIComponent(meta.map_id)}&x=${p.x}&y=${p.y}`); p._stand = r; } catch (e) { p._stand = null; }
+  renderList(); draw();
+}
+const updateAllStands = () => Promise.all(Object.keys(places).map(updateStand));
+
+function renderList() {
+  const el = $('list'), names = Object.keys(places);
+  if (!names.length) { el.innerHTML = '<div class="empty">장소가 없습니다. ＋ 지도에서 추가 또는 로봇 위치에 추가를 누르세요.</div>'; return; }
+  el.innerHTML = '';
+  for (const name of names) {
+    const p = places[name], st = cellState(p.x, p.y), d = document.createElement('div');
+    d.className = 'item' + (name === sel ? ' sel' : '');
+    d.innerHTML = `<input class="name" value="${name.replace(/"/g, '&quot;')}">
+      <div class="row"><label>설명</label><input data-k="description" value="${(p.description || '').replace(/"/g, '&quot;')}"></div>
+      <div class="row"><label>x</label><input data-k="x" type="number" step="0.05" value="${p.x.toFixed(2)}"><label>y</label><input data-k="y" type="number" step="0.05" value="${p.y.toFixed(2)}"></div>
+      <div class="row"><label>방향</label><input data-k="yawdeg" type="number" step="5" value="${(p.yaw * 180 / Math.PI).toFixed(0)}"><span style="color:var(--muted);font-size:12px">° (0=+x, 왼쪽+)</span>
+        <button class="del">삭제</button></div>
+      ${st !== 'free' ? `<div class="warn">⚠ ${st === 'wall' ? '벽/장애물' : st === 'outside' ? '지도 밖' : '미관측'} 칸입니다. 주행 목표로 거부될 수 있어요.</div>` : ''}
+      ${p._stand && !p._stand.ok ? '<div class="warn">⚠ 1 m 안에 로봇이 설 자리가 없습니다.</div>' : ''}
+      ${p._stand && p._stand.ok && p._stand.shift > 0.05 ? `<div class="warn">⚠ 벽에 가까워요. 로봇은 ${p._stand.shift.toFixed(2)} m 떨어진 통로(점선 원)에서 이쪽을 보고 섭니다.</div>` : ''}`;
+    d.onclick = e => { if (sel !== name) { sel = name; renderList(); draw(); } };
+    d.querySelector('.name').onchange = e => { const nn = e.target.value.trim(); if (!nn || (nn !== name && places[nn])) { alert('이름이 비었거나 겹칩니다.'); e.target.value = name; return; }
+      const o = {}; for (const [k, v] of Object.entries(places)) o[k === name ? nn : k] = v; places = o; sel = nn; setDirty(true); renderList(); draw(); };
+    d.querySelectorAll('[data-k]').forEach(inp => inp.onchange = e => { const k = inp.dataset.k, v = inp.value;
+      if (k === 'description') p.description = v; else if (k === 'yawdeg') p.yaw = (+v) * Math.PI / 180; else p[k] = +v; setDirty(true); renderList(); draw(); if (k === 'x' || k === 'y') updateStand(name); });
+    d.querySelector('.del').onclick = e => { e.stopPropagation(); if (confirm(`'${name}' 장소를 지울까요? (저장해야 반영)`)) { delete places[name]; if (sel === name) sel = null; setDirty(true); renderList(); draw(); } };
+    el.appendChild(d);
+  }
+}
+
+function addAt(x, y, yaw = 0) {
+  let name = prompt('장소 이름 (예: 회의실 앞)'); if (!name) return; name = name.trim();
+  if (!name || name.length > 40 || places[name]) { alert('이름이 비었거나 40자를 넘거나 이미 있습니다.'); return; }
+  places[name] = { x, y, yaw, description: '' }; sel = name; setDirty(true); renderList(); draw(); updateStand(name);
+}
+
+function hit(X, Y) {
+  for (const [name, p] of Object.entries(places)) { const [hx, hy] = handlePos(p); if (Math.hypot(X - hx, Y - hy) < 9) return { name, part: 'yaw' }; }
+  for (const [name, p] of Object.entries(places)) { const [px, py] = w2s(p.x, p.y); if (Math.hypot(X - px, Y - py) < 11) return { name, part: 'body' }; }
+  return null;
+}
+const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', e => {
+  const [X, Y] = pos(e), h = hit(X, Y); cv.setPointerCapture(e.pointerId);
+  if (addMode && !h) { const [x, y] = s2w(X, Y); addMode = false; $('add').classList.remove('on'); addAt(x, y); return; }
+  if (h) { sel = h.name; drag = { ...h, moved: false }; renderList(); } else drag = { part: 'pan', X, Y, ox: view.ox, oy: view.oy };
+  draw();
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag) return; const [X, Y] = pos(e);
+  if (drag.part === 'pan') { view.ox = drag.ox + X - drag.X; view.oy = drag.oy + Y - drag.Y; cv.style.cursor = 'grabbing'; }
+  else { const p = places[drag.name]; if (!p) return;
+    if (drag.part === 'body') { [p.x, p.y] = s2w(X, Y); } else { const [px, py] = w2s(p.x, p.y); p.yaw = Math.atan2(-(Y - py), X - px); }
+    drag.moved = true; setDirty(true); }
+  draw();
+});
+cv.addEventListener('pointerup', () => { if (drag && drag.moved) { renderList(); if (drag.part === 'body') updateStand(drag.name); } drag = null; cv.style.cursor = addMode ? 'crosshair' : 'grab'; });
+cv.addEventListener('wheel', e => { e.preventDefault(); const [X, Y] = pos(e), [u, v] = s2i(X, Y), k = Math.exp(-e.deltaY * 0.0015);
+  view.s = Math.min(Math.max(view.s * k, 0.2), 40); view.ox = X - u * view.s; view.oy = Y - v * view.s; draw(); }, { passive: false });
+
+$('add').onclick = () => { addMode = !addMode; $('add').classList.toggle('on', addMode); cv.style.cursor = addMode ? 'crosshair' : 'grab'; };
+$('addRobot').onclick = () => { if (!robot) return alert('로봇 위치 정보가 없습니다.'); addAt(robot.x, robot.y, robot.yaw); };
+$('fit').onclick = fit;
+$('save').onclick = async () => {
+  try { const r = await api('/api/places', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ map: meta.map_id, set: $('set').value, places: Object.fromEntries(Object.entries(places).map(([k, v]) => { const { _stand, ...rest } = v; return [k, rest]; })) }) });
+    setDirty(false); $('status').textContent = `저장됨 (${r.saved}곳, ${r.file})` + (r.warnings.length ? ' · ' + r.warnings.join(' / ') : ''); }
+  catch (e) { alert('저장 실패: ' + e.message); }
+};
+
+async function loadPlaces() {
+  const r = await api(`/api/places?map=${encodeURIComponent(meta.map_id)}&set=${$('set').value}`);
+  places = r.places || {}; robot = r.robot; sel = null; setDirty(false); $('status').textContent = `${r.file} · ${Object.keys(places).length}곳` + (robot ? ` · 로봇: ${robot.source}` : '');
+  renderList(); draw(); updateAllStands();
+}
+async function loadMap() {
+  if (dirty && !confirm('저장하지 않은 변경이 있습니다. 버릴까요?')) return;
+  meta = await api('/api/map?map=' + encodeURIComponent($('map').value));
+  img = new Image(); img.src = `/api/map.png?map=${encodeURIComponent(meta.map_id)}`;
+  await img.decode(); const off = document.createElement('canvas'); off.width = meta.width; off.height = meta.height;
+  const o = off.getContext('2d'); o.drawImage(img, 0, 0); pix = o.getImageData(0, 0, meta.width, meta.height).data;
+  fit(); await loadPlaces();
+}
+$('map').onchange = loadMap; $('set').onchange = () => { if (dirty && !confirm('저장하지 않은 변경이 있습니다. 버릴까요?')) return; loadPlaces(); };
+window.addEventListener('resize', resize);
+(async () => {
+  try {
+    const maps = await api('/api/maps');
+    $('map').innerHTML = maps.map(m => `<option value="${m.id}">${m.name || m.id} (${m.nodes ?? '?'}노드)</option>`).join('');
+    const pref = maps.find(m => m.id === 'map-20261113-163248-7c55ab521f6a'); if (pref) $('map').value = pref.id;
+    if (new URLSearchParams(location.search).get('set') === 'sim') $('set').value = 'sim';
+    resize(); await loadMap();
+  } catch (e) { $('status').textContent = '오류: ' + e.message; }
+})();
+</script>
+</body>
+</html>

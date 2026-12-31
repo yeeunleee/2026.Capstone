@@ -1,0 +1,28 @@
+{
+  "active": "urdf-old",
+  "profiles": {
+    "mdh": {
+      "fk_backend": "mdh",
+      "setup": "calibration/physical_setup_floorfit_mdh_20261125.json",
+      "handeye_file": "calibration/handeye_floorfit_mdh_20261125.json",
+      "robot": "models/physical_floorfit_mdh_20261125/piper_physical.yml",
+      "mobile_config": "calibration/mobile_cad_gap3mm_test.toml",
+      "park_robot": "models/physical_cad_gap3mm_test/piper_physical.yml",
+      "park_setup": "calibration/physical_setup_cad_gap3mm_test.json",
+      "navigation_robot": "../robot_stack/arm_default/models/piper_physical.yml"
+    },
+    "urdf-old": {
+      "fk_backend": "urdf",
+      "setup": "calibration/physical_setup_floorfit_urdf_old_20261125.json",
+      "handeye_file": "calibration/handeye_floorfit_urdf_old_20261125.json",
+      "robot": "models/physical_urdf_old_20261125/piper_physical.yml",
+      "mobile_config": "../piper_realsense/config/mobile.toml",
+      "park_robot": "models/physical_urdf_old_20261125/piper_physical.yml",
+      "park_setup": "calibration/physical_setup_floorfit_urdf_old_20261125.json",
+      "navigation_robot": "models/physical_urdf_old_20261125/piper_physical.yml",
+      "use_park_collision_exclusions_on_return": true,
+      "fk_urdf": "assets/robots/piper_old/piper_description_old.urdf",
+      "fk_urdf_sha256": "7c5eab601abe69b8e2496a6d04f527f3cd7d84085e08ce14c5028c9d33a6f06e"
+    }
+  }
+}

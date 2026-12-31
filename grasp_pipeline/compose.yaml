@@ -1,0 +1,60 @@
+name: capstone-curobo-runtime
+
+x-runtime: &runtime
+  image: capstone-curobo-runtime:thor
+  user: "${CAPSTONE_UID:-1000}:${CAPSTONE_GID:-1000}"
+  working_dir: ${CAPSTONE_WORKSPACE:?Set CAPSTONE_WORKSPACE}/grasp_pipeline
+  init: true
+  restart: on-failure:3
+  stop_grace_period: 5m
+  network_mode: none
+  gpus: all
+  shm_size: 2gb
+  environment: &environment
+    PYTHONPATH: ${CAPSTONE_WORKSPACE}/grasp_pipeline/src
+    PYTHONUNBUFFERED: "1"
+    PYTHONDONTWRITEBYTECODE: "1"
+    CAPSTONE_ARM_SPEED_SCALE: "${CAPSTONE_ARM_SPEED_SCALE:-4}"
+    CAPSTONE_GPU_MAX_FREQ_PATH: /run/capstone-gpu/max_freq
+    XDG_CACHE_HOME: ${CAPSTONE_WORKSPACE}/grasp_pipeline/.cache
+    MPLCONFIGDIR: ${CAPSTONE_WORKSPACE}/grasp_pipeline/.cache/matplotlib
+  volumes:
+    - ${CAPSTONE_WORKSPACE}:${CAPSTONE_WORKSPACE}
+    # The exact host TensorRT ABI used to build the existing native engine.
+    - /usr/lib/aarch64-linux-gnu/libnvinfer.so.10:/usr/lib/aarch64-linux-gnu/libnvinfer.so.10:ro
+    - /usr/lib/aarch64-linux-gnu/libnvinfer_plugin.so.10:/usr/lib/aarch64-linux-gnu/libnvinfer_plugin.so.10:ro
+    # Read-only verification; GPU clock changes remain in the host CLI.
+    - /sys/class/devfreq/gpu-gpc-0:/run/capstone-gpu:ro
+
+services:
+  grasp:
+    <<: *runtime
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.runtime
+    command: ["${CAPSTONE_WORKSPACE}/grasp_pipeline/.venv/bin/python", "-m", "capstone_curobo.runtime_service", "--worker", "grasp"]
+    healthcheck:
+      test: ["CMD", "${CAPSTONE_WORKSPACE}/grasp_pipeline/.venv/bin/python", "-c", "from capstone_curobo.runtime_client import status; assert status('grasp')['running']"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  planner:
+    <<: *runtime
+    command: ["${CAPSTONE_WORKSPACE}/grasp_pipeline/.venv/bin/python", "-m", "capstone_curobo.planner_service", "--serve"]
+    healthcheck:
+      test: ["CMD", "${CAPSTONE_WORKSPACE}/grasp_pipeline/.venv/bin/python", "-c", "from capstone_curobo.planner_service import status; assert status()['running']"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  sam3:
+    <<: *runtime
+    image: capstone-curobo-sam3:thor
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.sam3
+    command: ["${CAPSTONE_WORKSPACE}/grasp_pipeline/.venv/bin/python", "-m", "capstone_curobo.runtime_service", "--worker", "sam3"]
+    healthcheck:
+      test: ["CMD", "${CAPSTONE_WORKSPACE}/grasp_pipeline/.venv/bin/python", "-c", "from capstone_curobo.runtime_client import status; assert status('sam3')['running']"]
+      interval: 10s
+      timeout: 5s
+      retries: 6

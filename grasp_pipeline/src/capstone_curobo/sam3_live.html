@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RealSense · SAM3 Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#19212d;--line:#303c4e;--muted:#a9b8cd;--accent:#67ddbd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf3fc;font:14px system-ui,sans-serif}
+main{max-width:1780px;margin:auto;padding:24px}header{display:flex;gap:20px;justify-content:space-between;align-items:center;margin-bottom:22px}
+h1{font-size:25px;margin:0 0 6px;letter-spacing:-.6px}h2{font-size:15px;margin:0}p{line-height:1.6;margin:6px 0;color:var(--muted)}
+.badge{border:1px solid var(--line);padding:8px 12px;border-radius:30px;color:var(--muted);white-space:nowrap}.badge.ready{color:var(--accent)}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.controls{position:sticky;top:16px}.field{display:block;margin:0 0 18px}.field>span,.section-title{display:block;font-weight:650;margin-bottom:8px}
+textarea,input[type=number],select{width:100%;border:1px solid #48566c;border-radius:7px;background:#101822;color:#edf3fc;padding:10px;font:inherit}
+textarea{resize:vertical;min-height:82px}input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0}input[type=checkbox]{accent-color:var(--accent)}
+.line{display:flex;gap:10px;align-items:center;justify-content:space-between}.threshold-value{width:84px!important;font-variant-numeric:tabular-nums}
+button,a.button{border:1px solid #46566d;border-radius:7px;background:#263348;color:#edf3fc;padding:10px 12px;font:inherit;cursor:pointer;text-decoration:none;text-align:center}
+button.primary{background:var(--accent);border-color:var(--accent);color:#08291f;font-weight:750}button:disabled{opacity:.45;cursor:wait}button:hover:enabled,a.button:hover{filter:brightness(1.1)}
+.wide{width:100%;display:block;margin-bottom:9px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}.chips button{font-size:12px;padding:5px 8px}
+small,.hint{color:var(--muted);font-size:12px;line-height:1.6}.check{display:flex;align-items:center;gap:8px;margin:12px 0}.rule{border-top:1px solid var(--line);margin:20px 0}
+.views{display:grid;grid-template-columns:minmax(230px,.75fr) minmax(0,1.5fr);gap:16px}.view{padding:0;overflow:hidden;position:relative}
+.view-head{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.image-box{position:relative;background:#0a0f15;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}.image-box img{width:100%;display:block}.placeholder{padding:20px;text-align:center;color:var(--muted);line-height:1.7}
+.image-box canvas{position:absolute;inset:0;width:100%;height:100%}.image-box canvas[hidden],img[hidden]{display:none}.caption{padding:12px 16px;color:var(--muted);font-size:12px;min-height:45px;line-height:1.6}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:13px 16px;color:var(--muted)}.depth-scale{padding:0 16px 12px;color:var(--muted);font-size:12px}
+.status{margin:16px 0;padding:13px 16px;border:1px solid var(--line);border-radius:9px;background:#192536;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{border-color:#b16b71;color:#ffb7bd}
+.result-summary{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap}.stats{display:flex;gap:18px;flex-wrap:wrap}.stat strong{font-size:24px;color:var(--accent);display:block;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--muted)}
+.table-wrap{overflow:auto;max-height:460px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}thead{position:sticky;top:0;background:var(--panel);z-index:1}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}tr.mask{cursor:pointer}tr.mask:hover,tr.selected{background:#2b3c52}tr.below{color:#b0bbcc}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}.pass{color:var(--accent)}.fail{color:#ffa3a9}.scorebar{display:inline-block;width:75px;height:5px;background:#303d50;margin-left:10px;vertical-align:middle}.scorebar i{display:block;height:100%}.empty-row td{text-align:center;color:var(--muted);padding:36px}.foot{margin-top:12px}
+:focus-visible{outline:2px solid #90c6ff;outline-offset:3px}@media(max-width:1200px){.views{grid-template-columns:1fr}.controls{position:static}}@media(max-width:720px){main{padding:14px}.layout{grid-template-columns:1fr}header{align-items:start;flex-direction:column}.controls{order:0}.stats{gap:12px}h1{font-size:22px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>RealSense <span style="color:var(--accent)">/ SAM3 Lab</span></h1><p>장면을 보고, 프롬프트를 바꾸고, 마스크별 점수를 비교하세요.</p></div><div><div id="cameraBadge" class="badge" role="status">카메라 연결 중</div><p id="gpuBadge" class="hint"></p></div></header>
+<div class="layout">
+<aside class="panel controls">
+<label class="field"><span>텍스트 프롬프트</span><textarea id="prompt" maxlength="240" spellcheck="false" placeholder="예: object, bottle, red cup">object</textarea></label>
+<div class="chips" aria-label="프롬프트 예시"><button data-prompt="object">object</button><button data-prompt="bottle">bottle</button><button data-prompt="cup">cup</button><button data-prompt="box">box</button><button data-prompt="red object">red object</button></div>
+<button id="infer" class="primary wide">현재 프레임 캡처 · 추론</button><button id="freeze" class="wide">프레임 고정</button><p id="sourceHint" class="hint">새 추론마다 최신 RGB 프레임을 사용합니다.</p>
+<label class="check"><input id="automatic" type="checkbox"> 연속 추론</label>
+<label class="field"><span>추론 간격 (초)</span><input id="interval" type="number" min="0.5" max="30" step="0.5" value="2"><small>추론 완료 후 이 간격만큼 기다립니다.</small></label>
+<div class="rule"></div>
+<div class="line"><label for="threshold"><strong>표시 threshold</strong></label><input id="thresholdNumber" class="threshold-value" type="number" min="0.01" max="1" step="0.001" value="0.3" aria-label="표시 threshold 숫자"></div>
+<input id="threshold" type="range" min="0.01" max="1" step="0.001" value="0.3" aria-label="표시 threshold 슬라이더">
+<p class="hint">점수 &gt; threshold인 마스크를 통과로 표시합니다. 슬라이더는 재추론 없이 반영됩니다.</p>
+<label class="check"><input id="showBelow" type="checkbox"> 기준 미달 마스크도 표시</label>
+<label class="check"><input id="labels" type="checkbox" checked> 마스크 번호 · 점수 표시</label>
+<label class="field"><span>마스크 불투명도 <output id="opacityValue">40%</output></span><input id="opacity" type="range" min="0" max="0.85" step="0.05" value="0.4"></label>
+<details><summary>후보 수집 설정</summary><label class="field" style="padding:0 12px"><span>후보 최소 점수</span><input id="floor" type="number" min="0.001" max="0.5" step="0.001" value="0.01"><small>다음 추론에 적용됩니다. 이 값 이하의 후보는 반환되지 않으므로 더 낮은 threshold 실험에는 재추론이 필요합니다.</small></label></details>
+<p class="hint" style="margin-top:15px">점수는 SAM3의 검출 confidence입니다. 파지 후보 점수와는 별개입니다.</p>
+</aside>
+<section>
+<div class="views">
+<section class="panel view"><div class="view-head"><h2 id="sourceTitle">실시간 RGB</h2><small id="liveFrame">대기</small></div><div class="image-box"><img id="liveRgb" hidden alt="RealSense RGB 영상"><div class="placeholder" id="liveEmpty">RealSense 영상을 기다리는 중…</div></div><div class="caption" id="liveCaption">카메라는 프레임 고정 중에도 계속 촬영합니다.</div>
+<details id="depthDetails"><summary>Native depth 보기</summary><div class="image-box"><img id="liveDepth" alt="RealSense native depth"></div><div class="depth-scale">검정: 깊이 없음 · 색상 범위: 0–1.5 m<br>RGB와 정렬하지 않은 원래 깊이 시야입니다.</div></details></section>
+<section class="panel view"><div class="view-head"><h2>SAM3 마스크</h2><small id="resultFrame">추론 전</small></div><div class="image-box" id="resultBox"><img id="resultRgb" hidden alt="SAM3 추론에 사용한 RGB 프레임"><canvas id="maskCanvas" hidden aria-label="마스크 오버레이"></canvas><div id="resultEmpty" class="placeholder">프롬프트를 입력하고 추론을 실행하세요.<br>마스크는 추론에 사용한 프레임 위에 표시됩니다.</div></div><div class="caption" id="resultCaption">이미지의 M 번호와 아래 목록의 마스크 번호가 같습니다.</div></section>
+</div>
+<div id="status" class="status" role="status">카메라 준비 중…</div>
+<section class="panel"><div class="result-summary"><div class="stats"><div class="stat"><strong id="passCount">—</strong><span>threshold 통과</span></div><div class="stat"><strong id="totalCount">—</strong><span>전체 후보</span></div><div class="stat"><strong id="timing">—</strong><span>프레임 처리 시간 (초)</span></div></div><div class="line"><button id="allMasks">모두 표시</button><a id="download" class="button" hidden>결과 ZIP 저장</a></div></div>
+<div class="table-wrap"><table><thead><tr><th>표시</th><th>마스크</th><th>SAM3 점수</th><th>픽셀 수</th><th>기준</th></tr></thead><tbody id="rows"><tr class="empty-row"><td colspan="5">추론 결과가 여기에 표시됩니다.</td></tr></tbody></table></div>
+<p class="foot hint">행을 선택하면 해당 마스크를 강조합니다. ZIP에는 원본 RGB, threshold 적용 이미지, 모든 마스크·점수·native depth, 프롬프트와 설정이 포함됩니다.</p></section>
+</section></div></main>
+<script>
+'use strict';
+const TOKEN=__TOKEN__;
+const $=id=>document.getElementById(id);
+const url=(path,params={})=>path+'?'+new URLSearchParams({token:TOKEN,...params});
+let state=null,result=null,resultImage=null,selected=null,disabled=new Set(),loadingResult=false,busyAction=false,configured=false;
+let lastLive=0,shownFrozen=null,lastStatus='',lastError='';
+const canvas=$('maskCanvas'),ctx=canvas.getContext('2d'),layer=document.createElement('canvas');
+const layerCtx=layer.getContext('2d');
+function message(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
+async function api(path,body,params={}){const response=await fetch(url(path,params),{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw Error(data.error||'요청 실패');return data;}
+function options(){const prompt=$('prompt').value.trim(),floor=Number($('floor').value),interval=Number($('interval').value);if(!prompt)throw Error('프롬프트를 입력하세요.');if(!Number.isFinite(floor)||floor<.001||floor>.5)throw Error('후보 최소 점수는 0.001~0.5 범위입니다.');if(!Number.isFinite(interval)||interval<.5||interval>30)throw Error('추론 간격은 0.5~30초 범위입니다.');return {prompt,floor,interval,automatic:$('automatic').checked};}
+async function action(path,body){busyAction=true;$('infer').disabled=true;try{state=await api(path,body);lastError='';updateState();}catch(error){lastError=error.message;message(lastError,true);}finally{busyAction=false;$('infer').disabled=!!state?.busy;}}
+$('infer').onclick=()=>{try{action('/api/infer',options());}catch(error){message(error.message,true);}};
+$('freeze').onclick=()=>action('/api/freeze',{enabled:!state?.frozen});
+$('automatic').onchange=()=>{try{action('/api/configure',options());}catch(error){$('automatic').checked=false;message(error.message,true);}};
+$('interval').onchange=()=>{if($('automatic').checked){try{action('/api/configure',options());}catch(error){message(error.message,true);}}};
+for(const button of document.querySelectorAll('[data-prompt]'))button.onclick=()=>{$('prompt').value=button.dataset.prompt;$('prompt').focus();};
+function threshold(value){const floor=result?.floor??.001;const number=Math.max(floor,Math.min(1,Number(value)));if(!Number.isFinite(number))return;$('threshold').min=$('thresholdNumber').min=String(floor);$('threshold').value=$('thresholdNumber').value=String(number);render();}
+$('threshold').oninput=event=>threshold(event.target.value);$('thresholdNumber').oninput=event=>threshold(event.target.value);
+for(const name of ['showBelow','labels','opacity'])$(name).oninput=render;
+$('allMasks').onclick=()=>{disabled.clear();selected=null;render();};
+function visible(row,cutoff){return !disabled.has(row.id)&&($('showBelow').checked||row.score>cutoff);}
+function color(row){return 'rgb('+row.color.join(',')+')';}
+function render(){
+  $('opacityValue').textContent=Math.round(Number($('opacity').value)*100)+'%';
+  if(!result||!resultImage)return;
+  const cutoff=Number($('threshold').value),width=result.width,height=result.height;
+  ctx.clearRect(0,0,width,height);
+  const pixels=layerCtx.createImageData(width,height),data=pixels.data;
+  for(const row of result.rows){if(!visible(row,cutoff))continue;const alpha=selected!==null&&selected!==row.id?45:255;for(let i=0;i<row.runs.length;i+=2){const start=row.runs[i],end=start+row.runs[i+1];for(let pixel=start;pixel<end;pixel++){const offset=pixel*4;data[offset]=row.color[0];data[offset+1]=row.color[1];data[offset+2]=row.color[2];data[offset+3]=alpha;}}}
+  layerCtx.putImageData(pixels,0,0);ctx.globalAlpha=Number($('opacity').value);ctx.drawImage(layer,0,0);ctx.globalAlpha=1;
+  for(const row of result.rows){if(!visible(row,cutoff))continue;ctx.strokeStyle=selected===row.id?'#fff':color(row);ctx.lineWidth=selected===row.id?3:1.4;ctx.setLineDash(row.score>cutoff?[]:[5,4]);ctx.globalAlpha=selected!==null&&selected!==row.id?.35:1;ctx.beginPath();for(const contour of row.contours){if(!contour.length)continue;ctx.moveTo(...contour[0]);for(let i=1;i<contour.length;i++)ctx.lineTo(...contour[i]);ctx.closePath();}ctx.stroke();ctx.setLineDash([]);if($('labels').checked&&row.runs.length){const first=row.runs[0],x=Math.min(first%width,Math.max(0,width-116)),y=Math.max(21,Math.floor(first/width));const label='M'+row.id+' '+row.score.toFixed(3);ctx.font='14px system-ui';const textWidth=ctx.measureText(label).width;ctx.fillStyle='#0b111e';ctx.fillRect(x,y-19,textWidth+12,24);ctx.fillStyle=color(row);ctx.fillText(label,x+6,y-2);}ctx.globalAlpha=1;}
+  const passed=result.rows.filter(row=>row.score>cutoff).length;
+  $('passCount').textContent=passed;$('totalCount').textContent=result.rows.length;$('timing').textContent=result.duration_s.toFixed(2);
+  $('download').hidden=false;$('download').href=url('/api/export',{id:result.id,threshold:cutoff});
+  const body=$('rows');body.replaceChildren();
+  if(!result.rows.length){const tr=document.createElement('tr'),td=document.createElement('td');tr.className='empty-row';td.colSpan=5;td.textContent='반환된 마스크가 없습니다. 프롬프트나 후보 최소 점수를 바꿔 다시 추론하세요.';tr.append(td);body.append(tr);}
+  for(const row of [...result.rows].sort((a,b)=>b.score-a.score)){
+    const tr=document.createElement('tr');tr.className='mask'+(row.score>cutoff?'':' below')+(selected===row.id?' selected':'');
+    const checkCell=document.createElement('td'),check=document.createElement('input');check.type='checkbox';check.checked=!disabled.has(row.id);check.setAttribute('aria-label','M'+row.id+' 표시');check.onclick=event=>event.stopPropagation();check.onchange=()=>{check.checked?disabled.delete(row.id):disabled.add(row.id);render();};checkCell.append(check);tr.append(checkCell);
+    const idCell=document.createElement('td'),dot=document.createElement('span');dot.className='dot';dot.style.background=color(row);idCell.append(dot,document.createTextNode('M'+row.id));tr.append(idCell);
+    const scoreCell=document.createElement('td'),bar=document.createElement('span'),fill=document.createElement('i');bar.className='scorebar';fill.style.width=(row.score*100)+'%';fill.style.background=color(row);bar.append(fill);scoreCell.append(document.createTextNode(row.score.toFixed(5)),bar);tr.append(scoreCell);
+    const pixelCell=document.createElement('td');pixelCell.textContent=row.pixels.toLocaleString();tr.append(pixelCell);
+    const statusCell=document.createElement('td');statusCell.className=row.score>cutoff?'pass':'fail';statusCell.textContent=row.score>cutoff?'통과':'미달';tr.append(statusCell);tr.onclick=()=>{selected=selected===row.id?null:row.id;render();};body.append(tr);
+  }
+}
+canvas.onclick=event=>{if(!result)return;const box=canvas.getBoundingClientRect(),x=Math.floor((event.clientX-box.left)*result.width/box.width),y=Math.floor((event.clientY-box.top)*result.height/box.height),pixel=y*result.width+x,cutoff=Number($('threshold').value);const hits=result.rows.filter(row=>visible(row,cutoff)&&row.runs.some((start,index)=>index%2===0&&pixel>=start&&pixel<start+row.runs[index+1])).sort((a,b)=>a.pixels-b.pixels);selected=hits.length?hits[0].id:null;render();};
+async function loadResult(id){
+  loadingResult=true;
+  try{const next=await api('/api/result',undefined,{id});const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('결과 프레임을 불러오지 못했습니다.'));img.src=url('/result.jpg',{id});});
+    result=next;resultImage=img;selected=null;disabled.clear();canvas.width=layer.width=next.width;canvas.height=layer.height=next.height;$('resultBox').style.aspectRatio=next.width+'/'+next.height;
+    img.id='resultRgb';img.alt='SAM3 추론에 사용한 RGB 프레임';$('resultRgb').replaceWith(img);canvas.hidden=false;$('resultEmpty').hidden=true;
+    $('resultFrame').textContent='프레임 #'+next.frame_number;
+    $('resultCaption').textContent='프롬프트: '+next.prompt+' · 후보 최소 점수 '+next.floor+' · 촬영 '+new Date(next.captured_at*1000).toLocaleTimeString()+(next.rgb_exclusion?.enabled?' · 회색 영역: 그리퍼·베이스 고정 제외':'');
+    threshold($('threshold').value);
+  }catch(error){message(error.message,true);}finally{loadingResult=false;}
+}
+function updateState(){
+  if(!state)return;
+  if(state.gpu_clock)$('gpuBadge').textContent='GPU 상한 '+state.gpu_clock.max_mhz+' MHz · 시작 시 상한의 '+Math.round(state.gpu_clock.ratio*100)+'%';
+  $('cameraBadge').textContent=state.camera_ready?'D435 연결됨 · RGB + Depth':state.camera_error?'카메라 오류':'카메라 프레임 대기';$('cameraBadge').classList.toggle('ready',state.camera_ready);
+  $('liveFrame').textContent=state.frozen?'고정 #'+state.frozen_frame:state.frame_number?'#'+state.frame_number:'대기';
+  $('freeze').textContent=state.frozen?'고정 해제 · 실시간으로': '프레임 고정';$('freeze').disabled=!state.camera_ready&&!state.frozen;
+  $('sourceTitle').textContent=state.frozen?'고정 RGB 프레임':'실시간 RGB';
+  $('sourceHint').textContent=state.frozen?'고정된 프레임에서 프롬프트를 비교합니다.':'새 추론마다 최신 RGB 프레임을 사용합니다.';
+  $('infer').textContent=state.busy?'SAM3 처리 중…':state.frozen?'고정 프레임으로 추론':'현재 프레임 캡처 · 추론';$('infer').disabled=busyAction||state.busy||(!state.camera_ready&&!state.frozen);
+  $('automatic').checked=state.options.automatic;$('automatic').disabled=state.frozen;
+  const status=state.camera_error||state.error||state.stage;
+  if(status!==lastStatus||state.busy){lastStatus=status;message(status+(state.busy?'\n첫 추론에는 모델 로딩 시간이 포함됩니다.':'')+(result?'\n표시 결과: '+result.prompt+' · 프레임 #'+result.frame_number:''),!!(state.error||state.camera_error));}
+  if(!configured){$('prompt').value=state.options.prompt;$('floor').value=state.options.floor;$('interval').value=state.options.interval;configured=true;}
+}
+function refreshImages(){
+  if(!state)return;
+  if(state.frozen){if(shownFrozen!==state.frozen_frame){$('liveRgb').src=url('/frozen.jpg',{v:state.frozen_frame});shownFrozen=state.frozen_frame;}}
+  else if(state.camera_ready&&state.frame_number!==lastLive){$('liveRgb').src=url('/rgb.jpg',{v:state.frame_number});lastLive=state.frame_number;shownFrozen=null;}
+  if($('depthDetails').open&&state.camera_ready)$('liveDepth').src=url('/depth.jpg',{v:state.frame_number});
+}
+$('liveRgb').onload=()=>{$('liveRgb').hidden=false;$('liveEmpty').hidden=true;};
+$('liveRgb').onerror=()=>{$('liveEmpty').hidden=false;$('liveEmpty').textContent='카메라 프레임을 불러오는 중…';};
+async function poll(){try{state=await api('/api/state');updateState();refreshImages();if(state.result_id&&state.result_id!==result?.id&&!loadingResult)await loadResult(state.result_id);}catch(error){message('서버 연결 실패: '+error.message,true);}finally{setTimeout(poll,250);}}
+poll();
+</script></body></html>

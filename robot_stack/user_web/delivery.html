@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f6">
+  <title>물건 배달 · 대양AI센터</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="index.html" aria-label="대양AI센터 로봇 서비스 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 6h14l-4 6H9L5 6Zm4 6-4 6h14l-4-6"/></svg>
+        </span>
+        <span>대양AI센터</span>
+      </a>
+      <span class="floor-label">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        4층 서비스
+      </span>
+    </div>
+  </header>
+
+  <main class="shell delivery">
+    <nav class="page-nav" aria-label="페이지 이동">
+      <a href="index.html">빠른 작업</a><span aria-hidden="true">/</span><span aria-current="page">물건 배달</span>
+    </nav>
+    <div class="delivery-layout">
+      <section class="delivery-intro" aria-labelledby="delivery-title">
+        <h1 id="delivery-title">물건 배달</h1>
+        <p>SCOUT에게 물건을 건네고<br>보낼 곳을 알려주세요.</p>
+        <div class="delivery-art">
+          <p class="delivery-speech">배달해 드릴게요📦</p>
+          <img src="scout-delivery.webp" alt="그리퍼로 비닐봉지 손잡이를 쥔 SCOUT" width="800" height="800">
+        </div>
+      </section>
+
+      <ol class="delivery-steps" aria-label="배달 순서">
+        <li class="step">
+          <span class="step-number" aria-hidden="true">1</span>
+          <div class="step-content">
+            <h2>배달 준비</h2>
+            <p>배달 모드를 켜면 로봇팔이 주행 자세를 취하고 그리퍼를 열어요.</p>
+            <button id="delivery-prepare" class="step-button" type="button" disabled>배달 모드 켜기</button>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">2</span>
+          <div class="step-content">
+            <h2>물건 건네기</h2>
+            <p>그리퍼에 물건을 걸어주세요</p>
+            <button id="delivery-confirm" class="step-button" type="button" disabled>물건 전달 확인</button>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">3</span>
+          <div class="step-content">
+            <h2><label for="destination">목적지 입력</label></h2>
+            <p>목적지에 도착하면 그리퍼에 걸린 물건을 가져가세요.</p>
+            <form id="delivery-form" class="destination-row">
+              <input id="destination" type="text" placeholder="예: 437호" autocomplete="off" maxlength="80" required>
+              <button id="delivery-start" class="step-button step-button--primary" type="submit" disabled>배달 시작</button>
+            </form>
+            <p id="delivery-status" class="delivery-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </main>
+</body>
+</html>

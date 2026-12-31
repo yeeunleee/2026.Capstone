@@ -1,0 +1,5 @@
+{
+  "_comment": "Depth object candidates. mode: \"depth\" = floor-height depth only (original); \"shadow\" = depth drives the mission, YOLO fusion is only computed and logged to detection_skill/runs/depth-fusion/; \"fused\" = fusion result drives the mission. Shadow/fused need the detection stack running with input enabled. Read once when the control center starts.",
+  "mode": "depth",
+  "_changed": "[2026-12-09 불꽃-2] shadow -> depth (사용자: \"shadow yolo ... 그거 그냥 빼자\"). 이전: backups/structure-footprint-20261209/orig/depth_fusion.json"
+}

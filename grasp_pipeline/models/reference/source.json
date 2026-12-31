@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/agilexrobotics/piper_ros",
+  "commit": "ac41fcbcdda598f01b51cf6175ed9a24d0dacadc",
+  "url": "https://raw.githubusercontent.com/agilexrobotics/piper_ros/ac41fcbcdda598f01b51cf6175ed9a24d0dacadc/src/piper_moveit/piper_with_gripper_moveit/config/piper_description.srdf",
+  "sha256": "03fd9c9fac3adcba2229df6617974f682bd9fde114f0c3eeeda92fa6afa65cb2",
+  "used_arm_pairs": [
+    [
+      "base_link",
+      "link2"
+    ],
+    [
+      "link3",
+      "link5"
+    ]
+  ],
+  "note": "Use only these two manufacturer-defined arm pairs; no gripper exclusions imported."
+}

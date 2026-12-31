@@ -1,0 +1,7 @@
+{
+  "usb_serial": "REPLACE_WITH_PIPER_ADAPTER_SERIAL",
+  "identified_interface": "REPLACE_WITH_PIPER_CAN_INTERFACE",
+  "bitrate": 1000000,
+  "application_receive_only": true,
+  "motion_commands_authorized": false
+}

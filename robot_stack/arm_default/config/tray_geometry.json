@@ -1,0 +1,33 @@
+{
+  "units": "mm",
+  "frame": "base_link",
+  "origin": "Piper base bottom center",
+  "axes_note": "URDF base_link axes; actual mounting orientation must be confirmed. Do not infer from photo perspective.",
+  "measured": false,
+  "tray_floor_z": null,
+  "left_lip": {
+    "inner_face_y": null,
+    "top_z": null,
+    "x_min": null,
+    "x_max": null,
+    "thickness": null
+  },
+  "right_lip": {
+    "inner_face_y": null,
+    "top_z": null,
+    "x_min": null,
+    "x_max": null,
+    "thickness": null
+  },
+  "clearance_margin": null,
+  "note": "Null dimensions are unknown, not zero. Do not publish guessed collision geometry or enable execution.",
+  "reference_model": {
+    "metadata": "raskog/tray_model.json",
+    "mesh": "raskog/tray_bottom.stl",
+    "urdf": "raskog/tray.urdf",
+    "frame": "tray_link",
+    "mount_to_base_link": null,
+    "source": "XLeRobot simulation bottom basket",
+    "measured": false
+  }
+}

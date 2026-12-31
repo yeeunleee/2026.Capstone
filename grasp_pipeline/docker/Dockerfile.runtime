@@ -1,0 +1,7 @@
+# Thor / Ubuntu 24.04 / Python 3.12 / CUDA 13.0. Existing pinned venvs are
+# mounted at their original absolute paths; no host packages are upgraded.
+FROM nvcr.io/nvidia/cuda:13.0.0-cudnn-devel-ubuntu24.04
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.12 python3.12-venv libgomp1 libglib2.0-0t64 libgl1 libxrender1 libxext6 \
+    && rm -rf /var/lib/apt/lists/*
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1

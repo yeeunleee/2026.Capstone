@@ -1,0 +1,106 @@
+{
+  "units": "m_rad",
+  "verified": false,
+  "synthetic": false,
+  "camera_serial": "REPLACE_WITH_DEVICE_SERIAL",
+  "camera_frame": "color_optical",
+  "model_sha256": "ee9b06a3354aff6248c9cc0f4f291b1b1a461134bf3f89eb6a71978bec9de667",
+  "T_E_C": [
+    [
+      0.16417714948770556,
+      0.9230483597417888,
+      0.3478901969933687,
+      -0.07250297912837855
+    ],
+    [
+      -0.9862409632693082,
+      0.1605184981741331,
+      0.03952940821145712,
+      -0.006714242051109051
+    ],
+    [
+      -0.019355256539729804,
+      -0.34959338855578226,
+      0.9367015729261733,
+      0.01300055751381535
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "method": "agilexrobotics/handeye_calibration_ros import (no refit)",
+  "source_repository": "https://github.com/agilexrobotics/handeye_calibration_ros",
+  "source_mode": "eye_in_hand",
+  "source_position_m": [
+    -0.07250297912837855,
+    -0.006714242051109051,
+    0.01300055751381535
+  ],
+  "source_orientation_xyzw": [
+    -0.129380329250044,
+    0.12210628132927293,
+    -0.6348239766392597,
+    0.751897137344599
+  ],
+  "frame_transforms": {
+    "T_E_ee": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "T_cam_C": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "validation_count": 0,
+  "validation_method": "Not yet independently validated",
+  "source_file": "rgbd_capture/calibration/ros_results/2026-11-05_15-38-15_calibration.json",
+  "source_sha256": "48d31b533532c8932f05daf3cdf4df9c987ecd8836c4ee847a59be300c761623"
+}

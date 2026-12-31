@@ -1,0 +1,17 @@
+{
+  "name": "default",
+  "joints_deg": [
+    -3.838,
+    12.066,
+    -47.06,
+    -5.123,
+    27.146,
+    4.62
+  ],
+  "saved_at": "2026-12-03T14:35:34+0900",
+  "frame": "base_link",
+  "model_sha256": "d9e97fec40ae47d12cf482417acec48706ce4a1398b31b91f328d5b3d75f6183",
+  "source": "camera +10 deg: saved default with J5 -10 deg (default_pose.base.json); J2 +3 deg on 2026-12-03 for the urdf_old basket margin",
+  "motion_executed": false,
+  "profile": "camera_up"
+}

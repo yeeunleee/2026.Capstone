@@ -1,0 +1,10 @@
+# Local GPU workers. Zero disables idle shutdown; stop them explicitly.
+# Earlier Thor validation hit a hardware shutdown. Keep the GPU ceiling below.
+enabled = true
+idle_timeout_s = 0.0
+startup_timeout_s = 180.0
+request_timeout_s = 300.0
+image_height = 480
+image_width = 640
+# Thor: existing 1,386 MHz ceiling reduced to 693 MHz before any GPU work.
+max_gpu_clock_hz = 693000000

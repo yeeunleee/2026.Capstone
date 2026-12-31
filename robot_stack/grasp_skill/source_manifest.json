@@ -1,0 +1,142 @@
+{
+  "chosen_project": "grasp_pipeline",
+  "scope": "SHA-256 digests of the selected grasp snapshot files as shipped in this release. Directory references match this checkout. Local configuration and dependencies are provisioned separately.",
+  "original_files": [
+    {
+      "copy": "upstream/grasp_pipeline/src/capstone_curobo/assets.py",
+      "sha256": "46446bfdf88ccf2ba9a5c247e42dd2ee9a3391039965b608a614b828e7572261"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/src/capstone_curobo/__init__.py",
+      "sha256": "4a5b460e07c6a6bf05c49ac1d5f51202f2e3b6a032f60cf07730b44b7e286b06"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/src/capstone_curobo/robot_model.py",
+      "sha256": "c162fa830bb816f45f9c696b22f5f1eddc71d9636fabed2e45972844d806d424"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/src/capstone_curobo/frames.py",
+      "sha256": "ae37e9a694917d005915cf1c891cb7632bc3b9e1176d56d21328f828b77caaac"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/src/capstone_curobo/grasping.py",
+      "sha256": "92b87054b20577198d2c412652c42b930da37397ffdcb1c35d8b648b996c8c6b"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/src/capstone_curobo/mapping.py",
+      "sha256": "909adcb0802568e6dd3e8eb6fee0014cc173bca2f7f5a7eeeda201934d1a7a62"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/src/capstone_curobo_grasp.egg-info/SOURCES.txt",
+      "sha256": "0baf89d9851dd34ce01657a44c6543404de9ef8df48ea56abdc51c10fbc55750"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/src/capstone_curobo_grasp.egg-info/requires.txt",
+      "sha256": "3d42ef04539e02382162e7bcc7607a18c11699a4e00d052662eb80e710183bb8"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/src/capstone_curobo_grasp.egg-info/entry_points.txt",
+      "sha256": "b886dadf6331461fa37dd755df5417f01822e7555b9a846551b6e254aa3bad88"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/src/capstone_curobo_grasp.egg-info/dependency_links.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/src/capstone_curobo_grasp.egg-info/top_level.txt",
+      "sha256": "3026d8a35374f1a0be56c875dd7a0b9e41cf159734c06398d61089f260fdde5d"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/models/physical/sphere_coverage.json",
+      "sha256": "4a7e7666e8799191c0ef382aade4332e20312fd6a66ca6a29d0fd192f54c855c"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/models/physical/graspbase_to_tcp.json",
+      "sha256": "cf121318994f85a70b36bd15c8d6e1691f1edba3d9819c5aa4e6bbb1854bed7b"
+    },
+    {
+      "copy": "upstream/grasp_pipeline/assets/piper_hand.json",
+      "sha256": "949bdba4553ea1434665cbf602ad936373978f217e28dc172d2085d1b3c7699a"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/__init__.py",
+      "sha256": "f93536c2549c0a2bcacaaf07414d1fa56a1a131222265ec36563d1c155174841"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/__main__.py",
+      "sha256": "a67c172046323b0efcafe92cb83abc266d5dd4bc931d9312cde1b7bed50643db"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/handeye_session.py",
+      "sha256": "cf2834d1411397bb1cbc5781b48b8485f2a689936cb39a70aa772c132b2421e5"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/grasp.py",
+      "sha256": "33057981b95d853b5bf4aee43eacf55e70de9092f9600c10ff2fd35f064eb59b"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/config.py",
+      "sha256": "2b9d7f727d234e72c9be7af2a8eebc5bab4d0a711fbd8cd0ed989c9bdfd1cfae"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/artifacts.py",
+      "sha256": "a4a386ba9bc33da8c121f0e3655bbef060908eade115c2d37e275e53e605afca"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/hardware_worker.py",
+      "sha256": "c3a6c1fb1a624215c75b591a07eaa9f11aaabb0650e620a2086db99265f9c2e1"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/demo.py",
+      "sha256": "463ddb76f03b445b6e54a90fea5c86ae3e787a63981736556e79a28ba02c5c96"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/geometry.py",
+      "sha256": "b2f431b30e4d9932dad9ef719e32530e2ba250799712d47fb5797d005e3a234c"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/robot.py",
+      "sha256": "3ae263447f8721e3775d904a46db578ae3eba802a8020a990ab77a5c4c88ecaf"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/perception.py",
+      "sha256": "e71ff592c1ff2cded535e6c4f4d8366a2cba9759e647239084ee18281e5b8131"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/calibration.py",
+      "sha256": "91e03228b6091690204424aa5add892ce45240333c7c59d90b16ae0df568d277"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/visual_robot.py",
+      "sha256": "04f87dee4c3d8fd2f0307adb4434b2d3ac8382f964b1744e4884b6b8e02c620e"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/web/viewer.css",
+      "sha256": "c36af6cc9ae77c3d67c086c6e683ac82abd3dd311cdea1759047ba3e21924a37"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/web/viewer.html",
+      "sha256": "dc35e7dd08c2b828f4e4aa9cebace7d325680cc1fb42fddb83bb241c0131e657"
+    },
+    {
+      "copy": "upstream/rgbd_capture/src/capstone_grasp/web/viewer.js",
+      "sha256": "2a283875152f2b3b1e2a45b3d50adb6c48204227bf085bb1068da289ecf4af9f"
+    },
+    {
+      "copy": "upstream/rgbd_capture/models/piper_mdh.json",
+      "sha256": "7832c78b87da89a8d33276107c2eb2a6ad95c710385e6ede6dffcb2fc710e70c"
+    },
+    {
+      "copy": "upstream/piper_realsense/src/capstone_mobile/canbus.py",
+      "sha256": "159d71e68c20dbbb2f537f31caf0bc7228f1802307f96c023ae586cb7540541f"
+    },
+    {
+      "copy": "upstream/piper_realsense/src/capstone_mobile/__init__.py",
+      "sha256": "f6b20baea5be67c38eb16dc7f19e98177ecb5648fc18bebef04128b94a5f866a"
+    },
+    {
+      "copy": "upstream/piper_realsense/src/capstone_mobile/config.py",
+      "sha256": "4b4147e6ae5958e6cf8e66b103eb58289d2a739b876b123572163d8183b3628b"
+    }
+  ]
+}

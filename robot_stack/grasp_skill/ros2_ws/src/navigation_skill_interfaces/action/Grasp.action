@@ -1,0 +1,28 @@
+# All positions are metres; joints are MODEL radians (encoder + joint offsets).
+# planning_frame denotes the PiPER base, NOT navigation's Scout base_link.
+string operation "plan"
+string target_id
+string planning_frame "piper_base_link"
+# Paths refer to local artifacts on the robot under navigation/.
+string object_path
+string scene_path
+float64[] start_joints
+string plan_path
+bool fast false
+float64 confidence_threshold 0.7
+string stop_after "lift"
+float64 max_age_s 30.0
+---
+bool success
+string code
+string message
+string output_dir
+string grasps_path
+string plan_path
+bool motion_commands_sent
+string completed_phase
+string report_json
+---
+string phase
+string message
+float64 elapsed_s

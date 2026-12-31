@@ -1,0 +1,107 @@
+{
+  "schema": "navigation.basket_layout.v1",
+  "recorded_date": "2026-11-12",
+  "source": "User-provided physical measurements in this chat; all supplied values in cm",
+  "raw_cm": {
+    "long_side": 40,
+    "short_side": 29,
+    "piper_center_to_left": 6,
+    "piper_center_to_bottom": 20,
+    "piper_center_to_right": 23,
+    "piper_center_to_top": 20,
+    "boundary_height": 9,
+    "reported_boundary_thickness": 0.5,
+    "left_basket_boundary_to_scout_front_bumper": 19,
+    "ground_to_basket_floor": 24
+  },
+  "layout_frame": {
+    "name": "basket_layout_reference",
+    "origin": "Ground projection of the user-reported PiPER center",
+    "x_positive": "Toward diagram left, assumed PiPER forward",
+    "y_positive": "Toward diagram bottom",
+    "z_positive": "Up from ground",
+    "units": "m",
+    "urdf_base_link_transform_verified": false
+  },
+  "derived_m": {
+    "basket_inner_x_bounds": [
+      -0.23,
+      0.06
+    ],
+    "basket_inner_y_bounds": [
+      -0.2,
+      0.2
+    ],
+    "basket_outer_x_bounds": [
+      -0.235,
+      0.065
+    ],
+    "basket_outer_y_bounds": [
+      -0.205,
+      0.205
+    ],
+    "wall_thickness": 0.005,
+    "outer_long_side": 0.41,
+    "outer_short_side": 0.3,
+    "basket_floor_z": 0.24,
+    "boundary_top_z": 0.33,
+    "basket_center_xy": [
+      -0.085,
+      0
+    ],
+    "piper_center_projection_on_basket_floor": [
+      0,
+      0,
+      0.24
+    ],
+    "front_bumper_x_reference": 0.255,
+    "piper_center_to_front_bumper_horizontal_distance": 0.255
+  },
+  "piper_base_reference": {
+    "origin": "Intersection of joint-1 rotation axis with the PiPER base bottom mounting plane",
+    "center_identity_confirmed_by_user": true,
+    "base_bottom_height_above_ground_m": 0.24,
+    "base_bottom_height_above_basket_floor_m": 0.0,
+    "height_basis": "User-authorized approximation: ignore the very thin mounting support; 0.24 m was measured to the basket floor, not independently to the arm base bottom",
+    "vertical_offsets_from_base_bottom_m": {
+      "ground": -0.24,
+      "basket_floor": 0.0,
+      "wall_top": 0.09
+    },
+    "axes_policy": "Preserve the manipulation team's PiPER base_link axes; mapping of diagram directions to these axes is not yet verified"
+  },
+  "interpretations": [
+    "User confirmed: 40 by 29 cm and all center-to-boundary distances refer to the inner wall faces.",
+    "User confirmed: 5 mm is the continuous perimeter wall thickness, not a separate post diameter.",
+    "User confirmed: 19 cm bumper distance starts at the outside of the left wall; interpreted horizontally toward diagram left.",
+    "The 9 cm boundary height is interpreted upward from the reported basket floor.",
+    "Straight rectangular boundaries are a visualization approximation; taper and rounded corners are not specified.",
+    "User confirmed that all center-to-wall measurements start at the PiPER joint-1 rotation axis.",
+    "User authorized ignoring the very thin mounting support, approximating the PiPER base bottom as coincident with the basket floor.",
+    "The PiPER marker is a center reference, not a dimensioned arm or base body."
+  ],
+  "unknowns": {
+    "wall_taper_and_corner_radii": null,
+    "ignored_mounting_support_actual_thickness_m": null,
+    "piper_urdf_rotation_relative_to_layout": null,
+    "bumper_height_width_and_profile": null,
+    "measurement_uncertainty_m": null
+  },
+  "visualization_only": true,
+  "collision_model_applied": false,
+  "execution_authorized": false,
+  "scout_measurements": {
+    "source": "user measurement in chat",
+    "piper_axis_to_left_tire_outer_m": 0.28,
+    "piper_axis_to_right_tire_outer_m": 0.28,
+    "measured_outer_width_m": 0.56,
+    "piper_on_scout_lateral_centerline": true,
+    "layout_forward_matches_scout_forward": true,
+    "urdf_yaw_independently_verified": false
+  },
+  "model_settings": {
+    "floor_thickness_m": 0.005,
+    "floor_thickness_source": "User requested model setting",
+    "direction_fixed_forward": true
+  }
+}

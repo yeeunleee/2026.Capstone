@@ -1,0 +1,17 @@
+# execute=false: plan/validate only; never activates motors.
+bool execute
+bool operator_confirmed
+# Optional plan ID. Leave empty to plan from the current pose.
+string plan_id
+---
+bool success
+string code
+string message
+string plan_id
+bool motion_commands_sent
+bool stop_confirmed
+---
+string phase
+float32 progress
+string message
+string plan_id

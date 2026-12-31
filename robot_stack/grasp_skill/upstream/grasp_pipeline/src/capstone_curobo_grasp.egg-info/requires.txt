@@ -1,0 +1,5 @@
+numpy==1.26.4
+scipy>=1.11
+pyyaml
+opencv-python-headless<4.12
+matplotlib>=3.8

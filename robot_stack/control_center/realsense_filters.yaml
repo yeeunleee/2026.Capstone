@@ -1,0 +1,8 @@
+# RealSense post-processing used by camera.bash (2026-11-25). Runs in librealsense on Thor, NOT stored in the camera:
+# it only applies while this launch runs; removing the config_file argument restores the raw stream.
+# Mild temporal filter: alpha 0.5 = current frame weighted half (default 0.4 smooths more),
+# holes_fill 0 = do not fill holes from earlier frames (avoids ghosts of people walking by).
+temporal_filter.enable: true
+temporal_filter.filter_smooth_alpha: 0.5
+temporal_filter.filter_smooth_delta: 20
+temporal_filter.holes_fill: 0

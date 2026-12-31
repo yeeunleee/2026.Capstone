@@ -1,0 +1,11 @@
+[Unit]
+Description=SCOUT user web Korean speech recognition
+
+[Service]
+WorkingDirectory=%h/capstone_release/robot_stack
+Environment=HF_HOME=%h/capstone_release/robot_stack/brain/runs/scout-stt/hf
+Environment=HF_HUB_DISABLE_XET=1
+ExecStart=%h/capstone_release/robot_stack/brain/runs/scout-stt/venv/bin/python -u -B brain/mac/voice/stt_server.py --host 127.0.0.1 --port 8871 --model base --device cpu --compute int8 --cpu-threads 2 --vad --token-file brain/runs/scout-stt/token
+Restart=on-failure
+RestartSec=20
+Nice=8

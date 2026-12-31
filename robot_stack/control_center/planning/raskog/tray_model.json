@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/Vector-Wangel/XLeRobot",
+  "commit": "b017b5e6354bd9f61f4247a920c72622ca0aade0",
+  "mesh_path": "simulation/Maniskill/assets/xlerobot/meshes/raskogbody.stl",
+  "product": "IKEA RASKOG",
+  "status": "upstream_simulation_geometry_not_measured",
+  "units": "m",
+  "frame": "tray_link",
+  "origin": "basket underside bounding-box center",
+  "axes": "X long side, Y short side, Z up",
+  "source_mesh_sha256": "b208f31d48329e6c68b89a27ce25dade6a26ceeed155989b216ee4e068c702cb",
+  "source_component_bounds_raw": [
+    [
+      -163.8237762451172,
+      -210.0,
+      326.97930908203125
+    ],
+    [
+      197.15928649902344,
+      -119.9227066040039,
+      787.7303466796875
+    ]
+  ],
+  "upstream_urdf_mesh_scale": [
+    0.0009,
+    0.001,
+    0.0009
+  ],
+  "dimensions_mm": {
+    "length": 414.676,
+    "width": 324.885,
+    "height": 90.077
+  },
+  "triangles": 1726,
+  "mount_to_base_link": null,
+  "execution_validated": false,
+  "note": "Upstream has nonuniform visual scaling. Do not substitute cart outer dimensions or assume measured wall thickness. Mesh preserves taper and rounded corners; collision padding and actual mounting remain unverified."
+}

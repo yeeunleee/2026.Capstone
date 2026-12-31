@@ -1,0 +1,36 @@
+{
+  "model_revision": "7c834043c11a11417e31d6d5ea9355801e40a2c1",
+  "gripper_revision": "19a03c00d19aeaf052d0f6801f0041982d676e8a",
+  "files": [
+    {
+      "url": "https://huggingface.co/adithyamurali/GraspGenXModel/resolve/7c834043c11a11417e31d6d5ea9355801e40a2c1/release/gen/config.yaml",
+      "path": "grasp_pipeline/assets/checkpoints/release/gen/config.yaml",
+      "bytes": 4006,
+      "sha256": "16aedbdc23441a1db818261b865f55bd71451d6224fc514615e0d1ab744b7dcb"
+    },
+    {
+      "url": "https://huggingface.co/adithyamurali/GraspGenXModel/resolve/7c834043c11a11417e31d6d5ea9355801e40a2c1/release/gen/epoch_736.pth",
+      "path": "grasp_pipeline/assets/checkpoints/release/gen/epoch_736.pth",
+      "bytes": 1210918342,
+      "sha256": "8b55f31cdb8340a573b4df27b027c15cff326bd6debcb389bf631d2aaab7ac44"
+    },
+    {
+      "url": "https://huggingface.co/adithyamurali/GraspGenXModel/resolve/7c834043c11a11417e31d6d5ea9355801e40a2c1/release/dis/config.yaml",
+      "path": "grasp_pipeline/assets/checkpoints/release/dis/config.yaml",
+      "bytes": 4024,
+      "sha256": "43cf8ea0ade67d938040bde0df318b3f4c9c19e4f88d97052dc175df2c28c8e7"
+    },
+    {
+      "url": "https://huggingface.co/adithyamurali/GraspGenXModel/resolve/7c834043c11a11417e31d6d5ea9355801e40a2c1/release/dis/epoch_1056.pth",
+      "path": "grasp_pipeline/assets/checkpoints/release/dis/epoch_1056.pth",
+      "bytes": 483889478,
+      "sha256": "cbf3f3bdb2e4c03fca8486ed24de0e6a8a859e6bd22bce2f1434a610335abd3e"
+    },
+    {
+      "url": "https://huggingface.co/datasets/adithyamurali/gripper_descriptions/resolve/19a03c00d19aeaf052d0f6801f0041982d676e8a/gripper_descriptions/assets/x_grippers/piper_hand/config.json",
+      "path": "grasp_pipeline/assets/piper_hand.json",
+      "bytes": 1001,
+      "sha256": "949bdba4553ea1434665cbf602ad936373978f217e28dc172d2085d1b3c7699a"
+    }
+  ]
+}

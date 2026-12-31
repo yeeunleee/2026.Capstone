@@ -1,0 +1,14 @@
+<class_libraries>
+    <library path="navigation_rpp_debug">
+        <class type="navigation_rpp_debug::RegulatedPurePursuitController" base_class_type="nav2_core::Controller">
+            <description>
+                navigation_rpp_debug
+            </description>
+        </class>
+    <class type="navigation_rpp_debug::PositionGoalPlanner" base_class_type="nav2_core::GlobalPlanner"><description>Position-only footprint-aware planning with validated initial alignment.</description></class>
+    <class type="navigation_rpp_debug::PositionGoalPlanner2D" base_class_type="nav2_core::GlobalPlanner"><description>Position-only Smac 2D planning with plan diagnostics.</description></class>
+    <class type="navigation_rpp_debug::FineDriveOnHeading" base_class_type="nav2_core::Behavior"><description>Short approach with verified clearance around an adjacent collection candidate.</description></class>
+    <class type="navigation_rpp_debug::FineSpin" base_class_type="nav2_core::Behavior"><description>Short final alignment with verified rotational clearance around an adjacent collection candidate.</description></class>
+</library>
+</class_libraries>
+

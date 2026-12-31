@@ -1,0 +1,34 @@
+{
+  "upstream": "https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_regulated_pure_pursuit_controller",
+  "installed_nav2_version": "1.3.13",
+  "license": "Apache-2.0",
+  "workspace_only": true,
+  "changes": [
+    "Position-only goal, 0.10 m arrival tolerance; no forced final yaw",
+    "Footprint-checked initial alignment at 1 degree intervals",
+    "Short straight final approach checked at 0.01 m intervals",
+    "Goal heading alternatives; 5 s bounded search with rejection diagnostics",
+    "RPP collision decision publishes exact footprint and lethal boundary cells without altering collision threshold"
+  ],
+  "tests": [
+    "near: arrived without yaw change",
+    "align: translation after alignment error < 0.05 rad",
+    "detour: arrived, no obstacle footprint overlap",
+    "collision: stopped, footprint/cell event recorded"
+  ],
+  "file_sha256": {
+    "navigation_rpp_debug.xml": "b213658fdb0b828d32dc2c14f3b3e6fe1eef0c18f3e1fd15b8fb37a6c90b2495",
+    "package.xml": "415e50cdc1987f7afa1652bc908418e59abb9c23d6ce3091dde59f1065a4a822",
+    "src/collision_checker.cpp": "7bb014286a06005d8e6aed20d01ddad9d6dfe9cedaa9ec95166f93fc823e1089",
+    "src/position_goal_planner.cpp": "f69abfebc57d479582fbbe8399a66d7a3f17cdbca4e15566398ab5a01575c875",
+    "src/parameter_handler.cpp": "5817f41c2bbbf973d26a778213156d53a3b877b0a686dc114c6c273cdda75a9f",
+    "src/collision_event.cpp": "0bdbf2aae4f8c68358f3e2b527b345e895bbeeb9816ae6042387c2eb1e792720",
+    "src/regulated_pure_pursuit_controller.cpp": "c6af3203b7bd0528f272dbdfb8a43d01342078e5d5ebe56873695d83cca7d76a",
+    "src/path_handler.cpp": "ebeed4687436a49de81729a6bf9b522bd7fe2e82e43c91df1208f2f810bbfbfb",
+    "include/navigation_rpp_debug/regulated_pure_pursuit_controller.hpp": "9d695ff7201c767738c2215082f3461839e572ba93c379bc1ce4c82c2aeba828",
+    "include/navigation_rpp_debug/path_handler.hpp": "dbea4d9ebfc722e0944a16ffebf74fcbac5c843f39c0eabaa95878ab4ddde773",
+    "include/navigation_rpp_debug/regulation_functions.hpp": "272452e7864dac6317a48438eac7b0305611eb99e85f573b214f5ef6346fb896",
+    "include/navigation_rpp_debug/collision_checker.hpp": "3e69a7299bde084b42ade92925cb78bd2c450f5ef89ce69cf0e6b7a5fe79e0d2",
+    "include/navigation_rpp_debug/parameter_handler.hpp": "54374f97681c50e7b0cf0f66431d9842bf42b7cc0cd019e393464f70d97191fd"
+  }
+}

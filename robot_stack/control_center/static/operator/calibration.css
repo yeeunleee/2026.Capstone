@@ -1,0 +1,43 @@
+.calib{max-width:1180px;display:grid;gap:22px}
+.calib .card{padding-bottom:22px}
+.calib .card h2{font-size:20px;letter-spacing:-.6px;margin:6px 0 0}
+.calib-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 26px;padding:0;list-style:none;counter-reset:s}
+.calib-steps li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.6;color:var(--muted);background:#fafbf9;counter-increment:s}
+.calib-steps b{display:block;color:#202d38;font-size:13px;margin-bottom:4px}.calib-steps b::before{content:counter(s) ". ";color:var(--accent)}
+.calib-checks{display:flex;flex-wrap:wrap;gap:8px;margin:16px 26px 0}
+.check{font-size:12px;padding:5px 10px;border-radius:20px;background:#edf0ed;color:#63766e}.check.ok{background:#e2f2ea;color:#26735e}
+.calib-run{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 26px 0}
+.calib-run label{font-size:12px;font-weight:700}.calib-run select{min-width:260px;padding:9px 10px;border:1px solid #cdd7cf;border-radius:8px;font:inherit;font-size:13px;background:#fff}
+.calib-toolbar,.calib-actions,.calib-options{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 26px 12px}
+.calib-options{margin-top:14px;font-size:12px;gap:18px}.calib-options input[type=number]{width:56px;padding:5px 6px;border:1px solid #cdd7cf;border-radius:6px;font:inherit}
+.calib-speed{display:flex;align-items:center;gap:10px}.calib-speed input{accent-color:var(--accent);width:180px}.calib-speed b{color:var(--accent);font-variant-numeric:tabular-nums}
+.calib-speed.fast b{color:#c06a1f}.calib-speed.fast input{accent-color:#c06a1f}
+.muted{color:var(--muted);font-size:12px}
+.calib-status{font-size:12px;color:#26735e}.calib-status.bad,.bad-text{color:#b43c3c}
+.calib-table-wrap{overflow-x:auto;margin:0 26px}
+.calib-table{width:100%;border-collapse:collapse;font-size:12px}
+.calib-table th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
+.calib-table td{padding:5px 4px;border-bottom:1px solid #f0f2f0;vertical-align:middle}
+.calib-table tr.active td{background:#eef7f3}
+.calib-table input{width:62px;padding:5px 5px;border:1px solid #dce2df;border-radius:6px;font:inherit;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.calib-table input.pose-label{width:110px;text-align:left}
+.pose-state{font-size:11px;color:#26735e;max-width:170px}
+.pose-btns{white-space:nowrap}.pose-btns button{padding:5px 9px;font-size:11px;margin-left:3px}
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0 26px}
+.cap{position:relative;margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fafbf9}
+.cap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#dfe5e1}
+.cap figcaption{display:grid;gap:2px;padding:8px 10px;font-size:11px;color:var(--muted)}.cap figcaption b{color:#202d38;font-size:12px}
+.cap button{position:absolute;top:6px;right:6px;padding:3px 8px;font-size:11px;background:#fff9}
+.calib-report{margin:0 26px}
+.calib-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.calib-kpis div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fafbf9;display:grid;gap:4px}
+.calib-kpis span{font-size:11px;color:var(--muted)}.calib-kpis b{font-size:22px;letter-spacing:-.6px}.calib-kpis small{font-size:11px;color:var(--muted)}
+.calib-verdict{margin:6px 0 12px;padding-left:18px;font-size:13px;line-height:1.7}
+.calib-mini{border-collapse:collapse;font-size:12px;margin:8px 0}.calib-mini th,.calib-mini td{padding:5px 9px;border-bottom:1px solid #f0f2f0;text-align:right}
+.calib-mini th:first-child,.calib-mini td:first-child{text-align:left}.calib-mini.wide{width:100%}.calib-mini.wide td:last-child{text-align:left}
+.calib-mini tr.pick td{background:#eef7f3;font-weight:700}
+.calib details summary{cursor:pointer;font-size:12px;color:var(--accent);margin:8px 0}
+.calib code{font-size:11px;background:#edf0ed;padding:1px 5px;border-radius:4px}
+@media (max-width:820px){.calib-steps,.calib-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.calib-steps,.calib-kpis{grid-template-columns:1fr}.calib-run select{min-width:0;width:100%}}
+.calib-matrix{font-size:11px;background:#f4f6f3;border-radius:8px;padding:8px 10px;overflow-x:auto}

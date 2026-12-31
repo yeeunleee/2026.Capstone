@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nav2 · Pipeline | SCOUT</title><link rel="stylesheet" href="/nav2/nav2.css"></head><body>
+<header><a href="/">← 관제실</a><span>SCOUT / NAVIGATION</span><a href="/slam/">지도 만들기 ↗</a></header>
+<main>
+ <div class="intro"><div><small>PIPELINE / FEASIBILITY</small><h1>Nav2 파이프라인</h1><p>저장 지도에서 위치를 확인하고, 목표까지의 경로와 실행 상태를 살펴봅니다.</p></div><span id="connection" class="badge">서버 연결 중</span></div>
+ <section class="panel"><div class="row"><div><h2>저장 지도 연결</h2><p>RTAB-Map · NavFn · MPPI · 기본 Behavior Tree</p></div><span id="serviceState" class="badge">확인 중</span></div>
+ <div class="controls"><label class="grow">저장된 지도<select id="maps"><option value="">지도 목록 대기</option></select></label><label class="grow">위치 인식 방식<select id="localizationBackend"><option value="rtabmap">기존 RTAB-Map</option><option value="cricavpr_efficientloftr_opt_fp16">CricaVPR + EfficientLoFTR opt FP16</option></select></label><button id="start" class="primary">파이프라인 시작</button><button id="stop">파이프라인 중단</button></div>
+ <p id="backendStatus">변경하려면 파이프라인을 중단한 뒤 선택하세요.</p><p id="serviceMessage" role="status">현재 실행 상태를 확인합니다.</p><p id="error" class="error" role="alert"></p>
+ <div class="outputNote"><strong id="outputTitle">CAN 차체 연결 확인 중</strong><span id="outputDetail">시작 시 CAN 모드로 연결합니다. 경로 계산 후 목표 주행을 실행하면 실제 차체가 움직입니다.</span></div></section>
+ <div class="layout"><section class="panel mapPanel"><div class="row"><h2>지도 · 목표 · 경로</h2><div class="buttons"><button id="selectMode" aria-pressed="false">목표 지정</button><button id="fit">지도 맞춤</button></div></div>
+ <div class="mapWrap"><canvas id="map" aria-label="지도와 현재 위치, 선택한 목표 및 Nav2 경로"></canvas><div id="empty"><strong>지도 수신 대기</strong><span>저장 지도를 선택하고 파이프라인을 시작하세요.</span></div></div>
+ <div class="legend"><span>▲ 현재 위치</span><span class="goalLegend">⊕ 목표</span><span class="pathLegend">━ 계획 경로</span></div><p id="mapNote">드래그: 지도 이동 · 휠: 확대/축소 · 목표 지정 모드에서 클릭</p>
+ <form id="goalForm"><div class="coordinates"><label>X (m)<input id="goalX" type="number" step="any" required></label><label>Y (m)<input id="goalY" type="number" step="any" required></label><label>도착 방향 (°)<input id="goalYaw" type="number" step="any" value="0" required></label></div><div class="buttons"><button id="plan" class="primary">경로 계산</button><button id="execute" type="button" disabled>목표 주행 실행</button><button id="cancel" type="button" disabled>정지 · 목표 취소</button></div></form>
+ <p id="goalNote">실행 전 경로를 계산하세요. 계산한 경로는 30초 동안 사용할 수 있습니다.</p></section>
+ <aside><section class="panel"><small>LOCALIZATION</small><h2 id="poseTitle">위치 확인 대기</h2><p id="poseReason">저장 지도와의 재인식 및 odometry 상태를 확인합니다.</p><dl><div><dt>지도 위치</dt><dd id="position">—</dd></div><div><dt>마지막 지도 재인식</dt><dd id="matchAge">—</dd></div><div><dt>연속 추적</dt><dd id="tracking">—</dd></div></dl></section>
+ <section class="panel"><small>NAVIGATE TO POSE</small><h2 id="actionState">목표 대기</h2><p id="actionDetail">경로와 action 결과가 여기에 표시됩니다.</p><dl><div><dt>계획 경로 길이</dt><dd id="length">—</dd></div><div><dt>남은 거리</dt><dd id="remaining">—</dd></div><div><dt>실행 시간 / 복구 횟수</dt><dd id="progress">—</dd></div></dl></section>
+ <section class="panel"><div class="row"><h2>Nav2 서버</h2><span id="activeCount" class="badge">0 / 10</span></div><ul id="servers" class="servers"></ul></section></aside></div>
+ <details class="panel"><summary>최근 실행 로그 · ROS 인터페이스</summary><p><code>/nav2_baseline/navigate_to_pose</code> · <code>/nav2_baseline/compute_path_to_pose</code></p><pre id="logs">로그 대기</pre><p>웹을 닫아도 파이프라인은 유지됩니다. 관제실의 전체 정지는 이 화면에서 보낸 Nav2 목표도 취소합니다.</p></details>
+</main>
+<div id="loginOverlay" class="overlay" hidden><form id="login"><small>SCOUT / ACCESS</small><h2>관제실 접속</h2><label>접속 코드<input id="code" type="password" autocomplete="current-password" required></label><button class="primary">접속</button><p id="loginError" class="error"></p></form></div>
+<script src="/nav2/nav2.js?v=localization-20261115"></script></body></html>

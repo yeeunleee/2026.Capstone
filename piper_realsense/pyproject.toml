@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capstone-mobile"
+version = "1.0.1"
+description = "Single Piper keyboard jog and wrist RealSense diagnostics"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pyAgxArm==1.0.0",
+  "python-can>=3.3.4",
+  "typing-extensions>=3.7.4.3",
+  "pyrealsense2==2.56.5",
+  "numpy==2.2.6",
+  "rerun-sdk==0.32.2",
+  "Pillow>=10",
+]
+
+[project.scripts]
+piper-doctor = "capstone_mobile.piper:doctor_main"
+piper-can-up = "capstone_mobile.canbus:can_up_main"
+piper-arm = "capstone_mobile.arm_cli:main"
+piper-keyboard = "capstone_mobile.teleop:keyboard_main"
+piper-set-follower = "capstone_mobile.piper:follower_main"
+wrist-preview = "capstone_mobile.camera:preview_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

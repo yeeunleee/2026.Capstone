@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capstone-fixed-grasp"
+version = "0.1.0"
+description = "Fixed-base PiPER RGB-D perception, calibration and top-down grasping"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.11,<2", "opencv-python>=4.6,<5"]
+
+[project.optional-dependencies]
+vision = ["ultralytics>=8.3,<9"]
+hardware = ["pyrealsense2==2.56.5", "pyAgxArm==1.0.0", "python-can>=3.3.4"]
+
+[project.scripts]
+fixed-grasp = "capstone_grasp.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+capstone_grasp = ["web/*.html", "web/*.js", "web/*.css"]

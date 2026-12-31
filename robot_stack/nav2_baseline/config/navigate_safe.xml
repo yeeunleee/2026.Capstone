@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <FreshNavigationInputs>
+      <RecoveryNode number_of_retries="1" name="NavigateRecovery">
+        <PipelineSequence name="NavigateWithReplanning">
+          <ControllerSelector selected_controller="{selected_controller}" default_controller="FollowPath" topic_name="controller_selector" />
+          <PlannerSelector selected_planner="{selected_planner}" default_planner="GridBased" topic_name="planner_selector" />
+          <RateController hz="1.0">
+            <RecoveryNode number_of_retries="1" name="ComputePathToPose">
+              <Sequence name="CommitSuccessfulPlan">
+                <ComputePathToPose goal="{goal}" path="{candidate_path}" planner_id="{selected_planner}" error_code_id="{compute_path_error_code}" />
+                <SetBlackboard output_key="path" value="{candidate_path}" />
+              </Sequence>
+              <!-- 2026-12-03: any planner failure (also 205 start occupied by a stale depth mark): clear both costmaps,
+                   let the camera re-mark what is really there, plan once more -->
+              <Sequence>
+                <ClearEntireCostmap name="ClearGlobalCostmap-Context" service_name="global_costmap/clear_entirely_global_costmap" />
+                <ClearEntireCostmap name="ClearLocalCostmap-Plan" service_name="local_costmap/clear_entirely_local_costmap" />
+                <Wait wait_duration="1.5" />
+              </Sequence>
+            </RecoveryNode>
+          </RateController>
+          <RecoveryNode number_of_retries="1" name="FollowPath">
+            <FollowPath path="{path}" controller_id="{selected_controller}" error_code_id="{follow_path_error_code}" />
+            <Sequence>
+              <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}" />
+              <ClearEntireCostmap name="ClearLocalCostmap-Context" service_name="local_costmap/clear_entirely_local_costmap" />
+            </Sequence>
+          </RecoveryNode>
+        </PipelineSequence>
+        <Fallback name="TransientTFOrOriginalRecovery">
+          <Sequence name="WaitForTransientTF">
+            <TransientNavigationTFError planner_error="{compute_path_error_code}" controller_error="{follow_path_error_code}" />
+            <Wait wait_duration="0.5" />
+          </Sequence>
+          <Sequence>
+            <Fallback>
+              <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}" />
+              <WouldAPlannerRecoveryHelp error_code="{compute_path_error_code}" />
+            </Fallback>
+            <ReactiveFallback name="RecoveryFallback">
+              <GoalUpdated />
+              <RoundRobin name="RecoveryActions">
+                <Sequence name="ClearingActions">
+                  <ClearEntireCostmap name="ClearLocalCostmap-Subtree" service_name="local_costmap/clear_entirely_local_costmap" />
+                  <ClearEntireCostmap name="ClearGlobalCostmap-Subtree" service_name="global_costmap/clear_entirely_global_costmap" />
+                </Sequence>
+                <!-- 2026-11-27: in-place 90 deg turn (rotation only; drive_gate allows Spin inside a goal, all checks stay) -->
+                <Spin name="RecoverySpin" spin_dist="1.57" time_allowance="20.0" is_recovery="true" error_code_id="{spin_error_code}" />
+                <Wait wait_duration="5.0" />
+              </RoundRobin>
+            </ReactiveFallback>
+          </Sequence>
+        </Fallback>
+      </RecoveryNode>
+    </FreshNavigationInputs>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,41 @@
+repositories:
+  robot_stack/scout/ros2_ws/src/scout_ros2:
+    type: git
+    url: https://github.com/agilexrobotics/scout_ros2.git
+    version: bf0110ff44cc70cdda2931d69f0e2669a3e26b9d
+  robot_stack/scout/ros2_ws/src/ugv_sdk:
+    type: git
+    url: https://github.com/westonrobot/ugv_sdk.git
+    version: 58436e9c1732474566e249ce7f726e12e26304d6
+  robot_stack/detection_skill/ros2_ws/src/yolo_ros:
+    type: git
+    url: https://github.com/mgonzs13/yolo_ros.git
+    version: eb11e81f7dbdb81c23a61d743ce0bac3cf9b07eb
+  piper_realsense/vendor/pyAgxArm:
+    type: git
+    url: https://github.com/agilexrobotics/pyAgxArm.git
+    version: 799b8412fbe8b9156bc9892d3dbeb2df7e98be71
+  grasp_pipeline/vendor/sam3:
+    type: git
+    url: https://github.com/facebookresearch/sam3.git
+    version: 31cb7e624e4fe95301b1be1d4e809111593d2e45
+  grasp_pipeline/vendor/curobo:
+    type: git
+    url: https://github.com/NVlabs/curobo.git
+    version: 8991ec140f1f03cca2725118575c857aa3aef70e
+  grasp_pipeline/vendor/GraspGenX:
+    type: git
+    url: https://github.com/NVlabs/GraspGenX.git
+    version: 44eb1d77d6d27bc97ee361e3afb717a2115e30a9
+  robot_stack/relocalization_benchmark/vendor/CricaVPR:
+    type: git
+    url: https://github.com/Lu-Feng/CricaVPR.git
+    version: f53e941d34a559ca8432960bc2c29ef22f940c97
+  robot_stack/relocalization_benchmark/vendor/EfficientLoFTR:
+    type: git
+    url: https://github.com/zju3dv/EfficientLoFTR.git
+    version: 07e9c1401e71e9c556b1fda9d86d060af36ba176
+  robot_stack/slam_benchmark/LightGlue:
+    type: git
+    url: https://github.com/cvg/LightGlue.git
+    version: 5a650c444718caffc2669dc0094cde908f42dd73

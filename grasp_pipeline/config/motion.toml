@@ -1,0 +1,11 @@
+# Shared by planning and execution. Changes apply to newly generated plans.
+# Shared arm speed multiplier; also used by piper-arm and piper-keyboard.
+speed_scale = 2.0
+# pick-rgbd/runtime warmup default: twice the previous pick speed.
+pick_speed_scale = 4.0
+# Baseline values before applying speed_scale.
+max_velocity_rad_s = 0.2
+controller_speed_percent = 10
+command_rate_hz = 100.0
+max_schedule_lag_s = 0.05
+planner_idle_timeout_s = 1200.0

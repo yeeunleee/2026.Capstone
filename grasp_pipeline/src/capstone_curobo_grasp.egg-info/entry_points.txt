@@ -1,0 +1,2 @@
+[console_scripts]
+curobo-grasp = capstone_curobo.app:main

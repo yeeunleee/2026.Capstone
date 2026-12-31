@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-25",
+  "units": "m_rad",
+  "camera_serial": "REPLACE_WITH_DEVICE_SERIAL",
+  "camera_frame": "color_optical",
+  "effector_frame": "flange_link",
+  "effector_frame_alias": "link6",
+  "transform_convention": "T_A_B maps points expressed in B into A",
+  "T_E_C": [
+    [
+      0.003238,
+      0.923869,
+      0.382694,
+      -0.083958
+    ],
+    [
+      -0.999118,
+      0.019012,
+      -0.037445,
+      0.0057
+    ],
+    [
+      -0.04187,
+      -0.382235,
+      0.923116,
+      0.032435
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "fk_backend": "urdf",
+  "applied_joint_offsets_deg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "use": "T_base_cam = official old URDF FK(q_encoder) @ T_E_C. Zero additional joint offsets.",
+  "camera": {
+    "model": "RealSense D435",
+    "serial": "REPLACE_WITH_DEVICE_SERIAL",
+    "width": 1280,
+    "height": 720,
+    "K": [
+      [
+        912.3134,
+        0,
+        646.9579
+      ],
+      [
+        0,
+        911.6784,
+        366.0508
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "verified": false,
+  "synthetic": false,
+  "source_record": "handeye_floorfit_20261125.json",
+  "source_record_sha256": "1bdfd4100b8988b7f87a6bdfc4f46298663af92101dd3a9accfab5147a2cdd67",
+  "source_accuracy_report": "level-floor fit + gripper overlay, ~1-2 deg left; grasp verified 2026-11-25",
+  "selection_source": "User requested official old URDF globally on 2026-11-25; keep supplied optical transform unchanged",
+  "validation_note": "Researcher calibration transferred to official old URDF on the same hardware; no extra -2/+2 degree offsets applied.",
+  "fk_urdf_path": "grasp_pipeline/assets/robots/piper_old/piper_description_old.urdf",
+  "fk_urdf_sha256": "7c5eab601abe69b8e2496a6d04f527f3cd7d84085e08ce14c5028c9d33a6f06e",
+  "fk_base_link": "base_link",
+  "fk_effector_link": "link6"
+}

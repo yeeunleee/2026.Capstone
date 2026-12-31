@@ -1,0 +1,43 @@
+diff --git a/scout_base/src/scout_base_ros.cpp b/scout_base/src/scout_base_ros.cpp
+index 0d89d0f..7149132 100644
+--- a/scout_base/src/scout_base_ros.cpp
++++ b/scout_base/src/scout_base_ros.cpp
+@@ -7,6 +7,9 @@
+  * Copyright (c) 2021 Weston Robot Pte. Ltd.
+  */
+ 
++
++#include <thread>
++#include <chrono>
+ #include "scout_base/scout_base_ros.hpp"
+ 
+ #include "scout_base/scout_messenger.hpp"
+@@ -151,11 +154,11 @@ void ScoutBaseRos::Run() {
+     // publish robot state at 50Hz while listening to twist commands
+     messenger->SetupSubscription();
+     keep_running_ = true;
+-    rclcpp::Rate rate(50);
++
+     while (keep_running_) {
+       messenger->PublishStateToROS();
+       rclcpp::spin_some(shared_from_this());
+-      rate.sleep();
++      std::this_thread::sleep_for(std::chrono::milliseconds(20));
+     }
+   } else {
+     std::unique_ptr<ScoutMessenger<ScoutMiniOmniRobot>> messenger =
+@@ -184,12 +187,12 @@ void ScoutBaseRos::Run() {
+ 
+     // publish robot state at 50Hz while listening to twist commands
+     messenger->SetupSubscription();
+-    rclcpp::Rate rate(50);
++
+     keep_running_ = true;
+     while (keep_running_) {
+       messenger->PublishStateToROS();
+       rclcpp::spin_some(shared_from_this());
+-      rate.sleep();
++      std::this_thread::sleep_for(std::chrono::milliseconds(20));
+     }
+   }
+ }

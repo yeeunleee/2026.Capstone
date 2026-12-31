@@ -1,0 +1,28 @@
+diff --git a/graspgenx/grasp_server.py b/graspgenx/grasp_server.py
+index fff54c7..fd4a27d 100644
+--- a/graspgenx/grasp_server.py
++++ b/graspgenx/grasp_server.py
+@@ -161,6 +161,11 @@ class GraspGenXSampler:
+         branch = result.source_indices < self.native_runtime.diffusion_grasps
+         grasps = result.grasps[branch]
+         confidence = result.confidence[branch]
++        observer = getattr(self, "trace_callback", None)
++        if observer is not None:
++            # Native preprocessing is internal; do not label the raw input as
++            # the actual fixed-size generator input.
++            observer(grasps, confidence, None, result.source_indices[branch])
+         if threshold > 0.0:
+             keep = confidence >= threshold
+             grasps = grasps[keep]
+@@ -511,6 +516,11 @@ class GraspGenXSampler:
+         grasps = model_outputs[grasp_key][0]
+ 
+         grasp_conf = model_outputs["grasp_confidence"][0][:, 0]
++        observer = getattr(self, "trace_callback", None)
++        if observer is not None:
++            world_grasps = grasps.clone()
++            world_grasps[:, :3, 3] += obj_pcd_center
++            observer(world_grasps, grasp_conf, obj_pcd)
+         logger.info(
+             f"Confidences min: {grasp_conf.min():.5f}, max: {grasp_conf.max():.5f}"
+         )

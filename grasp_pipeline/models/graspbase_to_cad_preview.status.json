@@ -1,0 +1,9 @@
+{
+  "verified": false,
+  "purpose": "nominal CAD-only frame alignment for synthetic offline preview",
+  "closing_axis": "GraspGenX x = CAD y",
+  "approach_axis": "GraspGenX +z = CAD +z",
+  "origin_rule": "align public fingertip 0.130 m to CAD fingertip 0.138 m",
+  "tcp_calibration": false,
+  "execution_authorized": false
+}

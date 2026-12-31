@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>팔 캘리브레이션</title>
+<link rel="stylesheet" href="/operator/style.css?v=objmap-1"><link rel="stylesheet" href="/operator/calibration.css?v=2"></head>
+<body>
+<header><a class="brand" href="/operator/"><span class="brand-icon">R</span><span>팔·카메라 캘리브레이션<small>로봇 작업실 ← 돌아가기</small></span></a>
+<div class="header-right"><span id="arm-chip" class="badge">팔 확인 중</span><span id="cam-chip" class="badge">카메라 확인 중</span><button id="stop" class="stop" type="button">■ 전체 정지 <kbd>Space</kbd></button></div></header>
+<main class="calib">
+<section class="card calib-intro"><div class="card-heading"><div><span class="eyebrow">CALIBRATION</span><h2>여러 자세로 찍어서 관절 영점과 카메라 위치를 점검합니다</h2></div><span id="run-badge" class="badge">실행 없음</span></div>
+<ol class="calib-steps"><li><b>준비</b>팔 주변을 비우고, 무늬가 있는 고정 물체(상자, 바닥 무늬)가 모든 자세에서 카메라에 보이게 둡니다.</li>
+<li><b>자세</b>추천 자세를 넣거나 지금 자세를 추가합니다. 값은 표에서 바로 고칠 수 있어요.</li>
+<li><b>촬영</b>‘자동 촬영’을 누르면 자세마다 이동 → 멈춤 → 촬영을 반복합니다. 토크가 켜진 상태로, 같은 방향에서 접근해 찍습니다.</li>
+<li><b>분석</b>자세 사이 불일치를 계산하고, 영점·카메라 보정값과 유격 여부를 알려 줍니다. 설정 파일은 바꾸지 않습니다.</li></ol>
+<div class="calib-checks" id="checks"></div>
+<div class="calib-run"><label for="run-select">캘리브레이션</label><select id="run-select"><option value="">— 선택 —</option></select><button id="run-new" type="button" class="primary">새 캘리브레이션</button></div></section>
+
+<section class="card"><div class="card-heading"><div><span class="eyebrow">01 / POSES</span><h2>자세 목록</h2></div><span id="pose-count" class="badge">0개</span></div>
+<div class="calib-toolbar"><button id="pose-suggest" type="button">추천 자세 넣기</button><button id="pose-add" type="button">현재 자세 추가</button><button id="pose-clear" type="button">모두 지우기</button></div>
+<div class="calib-table-wrap"><table class="calib-table"><thead><tr><th>#</th><th>이름</th><th>J1</th><th>J2</th><th>J3</th><th>J4</th><th>J5</th><th>J6</th><th>상태</th><th></th></tr></thead><tbody id="pose-rows"><tr><td colspan="10" class="muted">새 캘리브레이션을 만들거나 고른 뒤 자세를 넣으세요.</td></tr></tbody></table></div>
+<div class="calib-options"><label class="calib-speed">속도 <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><b id="speed-value">×1 · 기본 저속</b></label>
+<label><input id="approach" type="checkbox" checked> 같은 방향에서 접근 (J1·손목 유격 정리)</label>
+<label>멈춘 뒤 대기 <input id="settle" type="number" min="1" max="10" step="0.5" value="2"> 초</label></div>
+<div class="calib-actions"><button id="auto-start" type="button" class="primary">자동 촬영 시작</button><button id="auto-stop" type="button" disabled>중지</button><span id="auto-status" class="calib-status" role="status"></span></div></section>
+
+<section class="card"><div class="card-heading"><div><span class="eyebrow">02 / CAPTURES</span><h2>촬영</h2></div><span id="cap-count" class="badge">0장</span></div>
+<div class="calib-toolbar"><button id="cap-now" type="button">지금 자세에서 촬영</button><span class="muted">팔이 1초 이상 멈춰 있어야 찍힙니다. 같은 자세를 두 번 찍으면 반복 잡음도 계산합니다.</span></div>
+<div id="cap-grid" class="cap-grid"><p class="muted">아직 촬영이 없습니다.</p></div></section>
+
+<section class="card"><div class="card-heading"><div><span class="eyebrow">03 / ANALYSIS</span><h2>분석</h2></div><span id="ana-badge" class="badge">대기</span></div>
+<div class="calib-toolbar"><button id="analyze" type="button" class="primary">분석 실행</button><span class="muted">3장 이상 필요 · 서버에서 낮은 우선순위로 1~3분 걸립니다.</span></div>
+<div id="report" class="calib-report"><p class="muted">분석 결과가 여기에 나옵니다.</p></div></section>
+</main>
+<script type="module" src="/operator/calibration.js?v=5"></script>
+</body></html>
