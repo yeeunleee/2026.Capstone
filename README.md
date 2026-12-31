@@ -1,5 +1,9 @@
 # Scout Mini × PiPER
 
+<p align="center">
+  <a href="docs/system.png"><img src="docs/system.png" alt="Scout Mini, PiPER, RealSense D435, Jetson Thor와 수거 바구니 배치" width="340"></a>
+</p>
+
 Scout Mini에 PiPER 로봇 팔과 RealSense D435를 달아 만든 캡스톤 프로젝트입니다. 사용자 웹에서 작업을 요청하고, 관제 화면에서 로봇 상태와 진행 상황을 확인할 수 있습니다.
 
 ## 시연 영상
